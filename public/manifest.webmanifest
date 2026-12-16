@@ -3,8 +3,8 @@
   "short_name": "AXENOR",
   "description": "Soluciones tecnológicas integrales: inteligencia artificial, ciberseguridad, infraestructura, cloud, servicios críticos y software a la medida. Bogotá, Colombia.",
   "icons": [
-    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    { "src": "/favicon.svg?v=2", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" }
   ],
   "theme_color": "#17181b",
   "background_color": "#ece8e1",

@@ -12,10 +12,12 @@
     <link rel="canonical" href="https://web.axenorcorporations.com/" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Icons & PWA -->
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Icons & PWA. "?v=N": súbelo (aquí, en og:image/twitter:image y en el
+         manifest) cada vez que cambien los íconos u og.png. Los navegadores y las
+         redes guardan esas imágenes por URL y, si no cambia, siguen mostrando la vieja. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#17181b" />
     <meta name="color-scheme" content="light" />
@@ -31,7 +33,7 @@
     <meta property="og:url" content="https://web.axenorcorporations.com/" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:image" content="https://web.axenorcorporations.com/og.png" />
+    <meta property="og:image" content="https://web.axenorcorporations.com/og.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Axenor Corporations S.A.S: soluciones tecnológicas integrales desde Bogotá, Colombia." />
@@ -43,7 +45,7 @@
       name="twitter:description"
       content="Soluciones tecnológicas integrales por un equipo de ingeniería con sede en Bogotá, Colombia."
     />
-    <meta name="twitter:image" content="https://web.axenorcorporations.com/og.png" />
+    <meta name="twitter:image" content="https://web.axenorcorporations.com/og.png?v=2" />
 
     <!-- Structured data: Organization + WebSite (entity baseline for search & AI engines) -->
     <script type="application/ld+json">
