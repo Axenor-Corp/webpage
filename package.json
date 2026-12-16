@@ -13,7 +13,7 @@
   "dependencies": {
     "@react-three/fiber": "^9.0.0",
     "i18next": "^26.4.6",
-    "i18next-resources-to-backend": "^1.2.0",
+    "i18next-resources-to-backend": "^1.2.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-i18next": "^17.0.8",
