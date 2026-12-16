@@ -9,7 +9,10 @@ import { usePrivacyStore } from '../../store/usePrivacyStore';
  * aceptados en usePrivacyStore.
  */
 export default function Analytics() {
-  const { consent } = usePrivacyStore();
+  // Solo los permisos que afectan a los trackers: cambiar otra preferencia
+  // (p. ej. entrenamiento de IA) no vuelve a ejecutar los efectos.
+  const analytics = usePrivacyStore((s) => Boolean(s.consent?.analytics));
+  const ads = usePrivacyStore((s) => Boolean(s.consent?.ads));
   const [mounted, setMounted] = useState(false);
   const { pathname } = useLocation();
 
@@ -20,15 +23,14 @@ export default function Analytics() {
   // Cada tracker se carga solo con su permiso (analítica o publicidad) y se apaga
   // si el visitante lo retira desde el Centro de privacidad.
   useEffect(() => {
-    applyConsent({ analytics: Boolean(consent?.analytics), ads: Boolean(consent?.ads) });
-  }, [consent]);
+    applyConsent({ analytics, ads });
+  }, [analytics, ads]);
 
-  // page_view en cada cambio de ruta del SPA (tracking.ts filtra por permiso).
+  // page_view en cada cambio de ruta y, cuando se concede un permiso, para la
+  // ruta actual. trackPageView no repite la misma página en el mismo tracker.
   useEffect(() => {
-    if (consent && (consent.analytics || consent.ads)) {
-      trackPageView(pathname);
-    }
-  }, [consent, pathname]);
+    if (analytics || ads) trackPageView(pathname);
+  }, [analytics, ads, pathname]);
 
   if (!mounted || !hasTracking) return null;
 

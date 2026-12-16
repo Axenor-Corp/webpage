@@ -1,10 +1,10 @@
-# Axenor Corporation S.A.S (AXENOR)
+# Axenor Corporations S.A.S (AXENOR)
 
 > Firma de soluciones tecnológicas integrales (inteligencia artificial, ciberseguridad, infraestructura, cloud, servicios críticos y software a la medida) con sede en Bogotá, Colombia. Nos embebemos dentro del negocio del cliente (modelo Forward Deployed) y respondemos por una métrica de negocio acordada, no por horas facturadas. Mercados: Colombia, Estados Unidos y Latinoamérica.
 
 > A firm for integral technology solutions (artificial intelligence, cybersecurity, infrastructure, cloud, critical services and custom software) based in Bogotá, Colombia. We embed inside the client's business (Forward Deployed model) and answer for an agreed business metric, not for billed hours. Markets: Colombia, the United States and Latin America.
 
-Axenor Corporation S.A.S es una empresa colombiana con sede en Bogotá / is a Colombian company based in Bogotá. No está afiliada a otras entidades de nombre similar / Not affiliated with other entities of a similar name.
+Axenor Corporations S.A.S es una empresa colombiana con sede en Bogotá / is a Colombian company based in Bogotá. No está afiliada a otras entidades de nombre similar / Not affiliated with other entities of a similar name.
 
 Sitio oficial / Official site: https://web.axenorcorporations.com (español) · https://web.axenorcorporations.com/en (English)
 
@@ -17,7 +17,7 @@ Sitio oficial / Official site: https://web.axenorcorporations.com (español) · 
 - Solución de software / Software solutions: Desarrollo de software a la medida bajo estándares de calidad, escalabilidad y mantenibilidad. / Custom software development under quality, scalability and maintainability standards.
 
 ## Casos / Case studies
-- Faro (software a la medida con IA / custom software with AI): plataforma diseñada, construida y operada por Axenor para un programa de aceleración empresarial de 85 empresas: diagnóstico de 147 preguntas, 9 lienzos estratégicos, asesor de IA con 6 modos, mentorías y consola del programa. Cliente confidencial. / Platform designed, built and run by Axenor for an 85-company business acceleration program. Confidential client. https://web.axenorcorporations.com/casos/faro · https://web.axenorcorporations.com/en/cases/faro
+- Faro (software a la medida con IA / custom software with AI): plataforma diseñada, construida y operada por Axenor para un programa de aceleración empresarial de 85 empresas: diagnóstico de 147 preguntas, 9 lienzos estratégicos, asesor de IA con 6 modos, mentorías y consola del programa. / Platform designed, built and run by Axenor for an 85-company business acceleration program. https://web.axenorcorporations.com/casos/faro · https://web.axenorcorporations.com/en/cases/faro
 - Autodiagnóstico para emprendedores (cloud y ciberseguridad / cloud and cybersecurity): aplicación de un tercero que Axenor llevó a producción en Google Cloud, aseguró (mínimo privilegio, copias de seguridad, secretos administrados) y operó durante su campaña: 329 registros y 191 diagnósticos completos. / A third-party app Axenor took to production on Google Cloud, secured and ran for its campaign: 329 sign-ups and 191 completed assessments. https://web.axenorcorporations.com/casos/autodiagnostico-emprendedores · https://web.axenorcorporations.com/en/cases/entrepreneur-self-assessment
 
 ## Cómo trabajamos / How we work

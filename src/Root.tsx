@@ -4,9 +4,9 @@ import Logo from './components/ui/Logo';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 
 function Loader() {
-  // Logo sin `to` (no enlace), wordmark carbón sobre blanco.
+  // Logo sin `to` (no enlace), wordmark carbón sobre paper.
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
+    <div className="flex min-h-screen items-center justify-center bg-paper">
       <Logo onDark={false} size={28} wordmarkClass="text-2xl" className="animate-pulse" />
     </div>
   );

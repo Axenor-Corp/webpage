@@ -1,10 +1,10 @@
 import { Link } from './LocalizedLink';
 
-// Símbolo oficial de AXENOR: la "A" geométrica naranja (manual de marca v1.0).
-// Es el ÚNICO símbolo de la marca. Prohibido rotar, recolorear, deformar, dar
-// sombra o rehacer la geometría. viewBox 0 0 64 64.
+// Símbolo oficial de AXENOR: la "A" geométrica (manual de marca v1.0). Es el
+// ÚNICO símbolo de la marca. Prohibido rotar, deformar, dar sombra o rehacer
+// la geometría. Su color es siempre el acento de la paleta (token `accent`),
+// así sigue a la paleta activa. viewBox 0 0 64 64.
 const A_PATH = 'M32 13 L51 51 H42.5 L32 29.5 L21.5 51 H13 Z';
-const BRAND_ORANGE = '#F27429';
 
 export function BrandMark({ size = 22, className }: { size?: number; className?: string }) {
   return (
@@ -16,7 +16,7 @@ export function BrandMark({ size = 22, className }: { size?: number; className?:
       aria-hidden="true"
       focusable="false"
     >
-      <path d={A_PATH} fill={BRAND_ORANGE} />
+      <path d={A_PATH} className="fill-accent" />
     </svg>
   );
 }
@@ -26,7 +26,7 @@ interface LogoProps {
   to?: string;
   /** Alto del símbolo "A" en px. */
   size?: number;
-  /** Fondo oscuro (carbón) -> wordmark blanco; claro -> carbón. */
+  /** Fondo oscuro (carbón) -> wordmark paper; claro -> carbón. */
   onDark?: boolean;
   /** Clase de tamaño del wordmark (Tailwind), p. ej. "text-lg". */
   wordmarkClass?: string;
@@ -34,7 +34,7 @@ interface LogoProps {
 }
 
 /**
- * Lockup oficial: símbolo "A" + wordmark AXENOR con su punto naranja.
+ * Lockup oficial: símbolo "A" + wordmark AXENOR con su punto de acento.
  * Wordmark en mayúsculas, peso 700, tracking 0.3em (manual de marca).
  */
 export default function Logo({
@@ -49,7 +49,7 @@ export default function Logo({
       <BrandMark size={size} />
       <span
         className={`font-bold uppercase tracking-[0.3em] ${
-          onDark ? 'text-white' : 'text-carbon'
+          onDark ? 'text-paper' : 'text-carbon'
         } ${wordmarkClass}`}
       >
         AXENOR<span className="text-accent">.</span>

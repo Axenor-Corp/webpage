@@ -11,14 +11,13 @@
     "audit:prod": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
-    "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
     "i18next": "^26.4.6",
     "i18next-resources-to-backend": "^1.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-i18next": "^17.0.8",
-    "react-router-dom": "^7.17.0",
+    "react-router-dom": "^7.18.8",
     "three": "^0.180.0",
     "zustand": "^5.0.0"
   },

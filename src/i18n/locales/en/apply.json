@@ -18,7 +18,8 @@
     "confirmation": "We received your application! We read it personally and respond within 3 business days.",
     "error": "We couldn't submit your application. Please try again in a moment or email us at contact@axenorcorporations.com.",
     "note": "We don't use automated forms or keyword filters: your application is read by a person, not a bot.",
-    "emailSubject": "Application: {{name}}"
+    "consent": "I authorize Axenor Corporations S.A.S to process my personal data in order to respond to my application, in accordance with the <policy>Privacy Policy<newTab> (opens in a new tab)</newTab></policy>.",
+    "consentError": "To submit your application, we need your authorization to process your personal data."
   },
   "steps": {
     "title": "What happens next",

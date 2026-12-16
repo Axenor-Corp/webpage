@@ -46,7 +46,7 @@ export default function Insights() {
               <Link
                 key={article.id}
                 to={articlePath(article, 'es')}
-                className="group block rounded-xl border-t-4 border-accent bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl md:p-10"
+                className="group block rounded-xl border-t-4 border-accent bg-paper p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl md:p-10"
               >
                 <span className="text-xs font-bold uppercase tracking-widest text-accent-text">
                   {t(`${key}.tag`)}

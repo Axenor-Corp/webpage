@@ -1,13 +1,57 @@
 @import "tailwindcss";
 
-/* Paleta corporativa oficial de Axenor Corporation S.A.S */
-@theme {
-  --color-accent: #f27429; /* Naranja vibrante: CTAs, iconos, detalles (fondos/contraste con blanco) */
-  --color-accent-text: #b8500c; /* Naranja accesible para TEXTO sobre fondos claros (>=4.5:1 en blanco y #f5f5f5) */
-  --color-carbon: #2d2d2d; /* Gris carbón: navbar, footer, tarjetas */
-  --color-carbon-soft: #333333;
-  --color-surface: #f5f5f5; /* Gris muy claro: fondos alternos */
+/*
+ * Paleta de Axenor Corporations S.A.S. Cada color tiene un uso; el contraste
+ * de los textos está medido (WCAG AA, >= 4.5:1):
+ *
+ *   carbon          Fondo oscuro (navbar, footer, bandas) y texto principal.
+ *   carbon-soft     Texto secundario sobre claro. Opacidad mínima /70.
+ *   paper           Fondo claro principal y texto claro sobre carbon.
+ *                   Sobre carbon, opacidad mínima /60.
+ *   surface         Fondo claro alterno (secciones y tarjetas sobre paper).
+ *   accent          Rellenos: botones, barras, rombos, bordes. Nunca texto
+ *                   (salvo el logotipo: la "A" y el punto de AXENOR.).
+ *   accent-text     Texto de acento sobre paper/surface.
+ *   accent-on-dark  Texto de acento sobre carbon.
+ *   on-accent       Texto sobre un relleno accent (botones).
+ *   focus           Anillo de foco, bordes de campos enfocados y casillas
+ *                   marcadas: >= 3:1 sobre paper y surface (WCAG 1.4.11).
+ *
+ * Excepción: los separadores decorativos con aria-hidden (p. ej. "/" en el
+ * selector de idioma o en las migas) pueden ir por debajo de esas opacidades.
+ *
+ * Paleta: Graphite (carbon), Bone (paper) e Ignition Orange (accent). El
+ * naranja sobre claro no llega a 4.5:1, así que el texto de acento sobre
+ * paper/surface usa un tono más oscuro (accent-text) y los botones naranjas
+ * llevan texto oscuro (on-accent).
+ *
+ * `static`: las variables se emiten siempre, porque NodeNetwork (fondo 3D)
+ * las lee en tiempo de ejecución.
+ */
+@theme static {
+  --color-carbon: #17181b;
+  --color-carbon-soft: #26272b;
+  --color-paper: #ece8e1;
+  --color-surface: #e2ddd4;
+  --color-accent: #ff5a1f;
+  --color-accent-text: #a33409;
+  --color-accent-on-dark: #ff5a1f;
+  --color-on-accent: #17181b;
+  --color-focus: #a33409;
   --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Carrusel de clientes (Home): la pista tiene dos mitades idénticas y se
+     desplaza media pista para que el bucle no tenga salto. La duración va con
+     el ancho de la mitad (ClientsMarquee REPEAT_PER_HALF): ~45 px/s. */
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 html {
@@ -21,7 +65,7 @@ html {
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--color-paper);
   color: var(--color-carbon);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -29,18 +73,19 @@ body {
 
 ::selection {
   background-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-accent);
 }
 
 /* Indicador de foco de teclado consistente y de alto contraste sobre fondos
-   claros (blanco/gris) y oscuros (carbón). :where() tiene especificidad 0, así
+   claros y oscuros: anillo `focus` (visible sobre paper/surface) con un halo
+   paper alrededor (visible sobre carbon). :where() tiene especificidad 0, así
    que no pisa los estilos de foco propios de cada componente (p. ej. el ring
    del formulario Aplicar). WCAG 2.4.7 / 1.4.11. */
 :where(a, button, [role="button"], input, textarea, select, summary):focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: 4px;
-  box-shadow: 0 0 0 5px rgba(45, 45, 45, 0.45);
+  box-shadow: 0 0 0 5px var(--color-paper);
 }
 
 /* Utilidades para el efecto flip 3D de las tarjetas de equipo.
@@ -76,17 +121,3 @@ body {
   }
 }
 
-/* Barra de progreso de la pestaña activa en el caso destacado de Faro. */
-@keyframes faro-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.faro-progress {
-  animation-name: faro-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}

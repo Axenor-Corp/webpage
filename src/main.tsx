@@ -9,6 +9,7 @@ import Root from './Root';
 
 const container = document.getElementById('root')!;
 
+
 // Vite avisa con este evento cuando falla la carga de un chunk (típico justo
 // después de un deploy): recargar trae la versión nueva en vez del error.
 window.addEventListener('vite:preloadError', () => {

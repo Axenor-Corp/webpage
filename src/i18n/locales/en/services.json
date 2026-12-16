@@ -9,8 +9,7 @@
     "intro": "We organize by capability, not by industry. Specificity comes from the work: the real problem, its constraints and its data, not from a sector template."
   },
   "labels": {
-    "capabilities": "Capabilities",
-    "stack": "Stack & practices"
+    "capabilities": "Capabilities"
   },
   "items": {
     "ai": {
@@ -63,7 +62,7 @@
         "Cost (FinOps) and workload performance optimization",
         "Security and governance of cloud environments by design"
       ],
-      "stack": ["AWS", "Azure", "IaC", "CI/CD", "FinOps"]
+      "stack": ["GCP", "AWS", "Azure", "IaC", "CI/CD", "FinOps"]
     },
     "critical": {
       "name": "Critical services",

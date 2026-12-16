@@ -33,7 +33,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children;
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-paper px-6 text-center">
         <span className="inline-flex items-center gap-2.5">
           <BrandMark size={28} />
           <span className="text-2xl font-bold uppercase tracking-[0.3em] text-carbon">
@@ -53,13 +53,13 @@ export default class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="rounded-md bg-accent px-6 py-2.5 font-semibold text-white transition hover:bg-accent/90"
+            className="rounded-md bg-accent px-6 py-2.5 font-semibold text-on-accent transition hover:bg-accent/90"
           >
             Recargar / Reload
           </button>
           <a
             href="/"
-            className="rounded-md border-2 border-carbon px-6 py-2.5 font-semibold text-carbon transition hover:border-accent hover:text-accent"
+            className="rounded-md border-2 border-carbon px-6 py-2.5 font-semibold text-carbon transition hover:border-accent hover:text-accent-text"
           >
             Inicio / Home
           </a>

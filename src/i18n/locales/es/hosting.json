@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Caso: alojamiento y ciberseguridad para un autodiagnóstico de emprendedores",
-    "description": "Cómo Axenor llevó a producción, aseguró y operó una aplicación desarrollada por un tercero: migración a la nube, dominio propio, mínimo privilegio, copias de seguridad y cierre ordenado."
+    "title": "Caso: cloud y ciberseguridad",
+    "description": "Cómo Axenor llevó a producción, aseguró y operó una app hecha por un tercero: migración a la nube, dominio propio, mínimo privilegio, copias y cierre ordenado."
   },
   "hero": {
-    "kicker": "Caso · Cloud y ciberseguridad",
+    "kicker": "Caso · Cloud · Ciberseguridad",
     "title": "Autodiagnóstico para emprendedores",
     "lead": "No lo construimos. Lo pusimos en producción, lo aseguramos y lo operamos.",
-    "text": "Una organización de emprendimiento tenía un test para fundadores hecho por un tercero, montado sobre una plataforma de prototipado y con un QR ya impreso y circulando. Nos encargamos del alojamiento y la seguridad: lo migramos a una nube administrada por nosotros, cerramos las brechas y lo mantuvimos estable hasta el cierre de la campaña.",
-    "cta": "Cuéntanos tu caso",
+    "text": "Un test para fundadores, hecho por un tercero, corría sobre una plataforma de prototipado y ya tenía un QR impreso y circulando. Nos encargamos del alojamiento y la seguridad: lo migramos a una nube administrada por nosotros, cerramos las brechas y lo mantuvimos estable hasta el cierre de la campaña.",
+    "cta": "Cuéntanos tu reto",
     "ctaSecondary": "Ver el antes y el después",
     "statsLabel": "La campaña, en cifras"
   },
@@ -19,7 +19,6 @@
     "sessions": { "value": "160", "label": "sesiones simultáneas soportadas" }
   },
   "facts": {
-    "client": { "label": "Cliente", "value": "Organización de emprendimiento (confidencial)" },
     "role": { "label": "Nuestro rol", "value": "Alojamiento, ciberseguridad y operación" },
     "app": { "label": "La aplicación", "value": "Desarrollada por un tercero" },
     "cycle": { "label": "Alcance en el tiempo", "value": "Migración, campaña y cierre" }
@@ -35,7 +34,7 @@
     },
     "result": {
       "title": "El resultado",
-      "text": "La campaña corrió completa sobre la nueva infraestructura, con un costo de operación cercano a 28 USD al mes. Al terminar entregamos un respaldo verificado de todo y dimos de baja los recursos para que el cliente no siguiera pagando."
+      "text": "La campaña corrió completa sobre la nueva infraestructura. Al terminar entregamos un respaldo verificado de todo y dimos de baja los recursos."
     }
   },
   "architecture": {
@@ -91,7 +90,7 @@
         },
         "guards": {
           "title": "Guardas alrededor",
-          "text": "Credenciales en Secret Manager y presupuesto con alertas al 50, 90 y 100 %."
+          "text": "Credenciales en Secret Manager y un tope de instancias que contiene picos y abusos."
         }
       }
     }
@@ -114,15 +113,15 @@
       },
       "inherited": {
         "title": "Revisión de lo heredado",
-        "text": "Auditamos permisos, costos y fallos del entorno anterior, y verificamos cada hallazgo antes de actuar."
+        "text": "Auditamos permisos y fallos del entorno anterior, y verificamos cada hallazgo antes de actuar."
       },
       "transport": {
         "title": "Tráfico cifrado y dominio propio",
         "text": "HTTPS con certificado administrado y renovación automática, con la campaña servida desde un dominio bajo nuestro control."
       },
-      "spend": {
-        "title": "Freno al abuso y al gasto",
-        "text": "Tope de instancias y presupuesto con alertas: un pico o un ataque no se convierte en una factura sorpresa."
+      "abuse": {
+        "title": "Freno al abuso",
+        "text": "Tope de instancias: un pico de tráfico o un ataque no puede escalar sin control."
       }
     }
   },
@@ -133,20 +132,16 @@
         "value": "50 → 8",
         "label": "conexiones a la base, ajustadas a lo que realmente soporta"
       },
-      "cost": {
-        "value": "~28 USD",
-        "label": "al mes de operación, 93 % de ellos en la base de datos"
-      },
       "scale": {
         "value": "30.000",
-        "label": "diagnósticos al mes posibles sin costo adicional de cómputo"
+        "label": "diagnósticos al mes posibles con la misma infraestructura"
       }
     },
-    "fixes": "Al ponerla en producción encontramos y corregimos dos fallos que afectaban la operación: una fuga de conexiones que podía dejar el servicio caído y un doble envío que dejaba al usuario atascado justo después de responder las 28 preguntas."
+    "fixes": "Al ponerla en producción encontramos y corregimos dos fallos que afectaban la operación: una fuga de conexiones que podía dejar el servicio caído y un doble envío que dejaba al usuario atascado justo después de responder las 28 situaciones del test."
   },
   "closure": {
     "title": "Un cierre tan cuidado como el lanzamiento",
-    "text": "Cuando terminó la campaña no apagamos y ya. Entregamos un paquete completo y verificado para que el cliente pueda restaurar el servicio cuando quiera, en esta nube o en otra, y dimos de baja los recursos.",
+    "text": "Cuando terminó la campaña no apagamos y ya. Entregamos un paquete completo y verificado para poder restaurar el servicio cuando se necesite, en esta nube o en otra, y dimos de baja los recursos.",
     "items": [
       "Volcado completo de la base y tablas listas para Excel",
       "Código, configuración exacta de la infraestructura y registros",
@@ -162,20 +157,13 @@
       "Secret Manager",
       "Artifact Registry",
       "Cloudflare DNS",
-      "TLS administrado",
-      "Presupuestos y alertas"
+      "TLS administrado"
     ]
   },
   "cta": {
     "title": "¿Tienes una aplicación que funciona pero no está lista para producción?",
     "text": "La alojamos, la aseguramos y la operamos, la hayamos construido nosotros o no.",
-    "primary": "Cuéntanos tu caso",
+    "primary": "Cuéntanos tu reto",
     "secondary": "Ver servicios de cloud"
-  },
-  "confidential": "Cliente bajo acuerdo de confidencialidad. La aplicación es de un tercero, por eso aquí no mostramos sus pantallas.",
-  "callout": {
-    "label": "Caso real",
-    "title": "Pusimos en producción y aseguramos una app de terceros con 329 usuarios",
-    "link": "Ver el caso"
   }
 }

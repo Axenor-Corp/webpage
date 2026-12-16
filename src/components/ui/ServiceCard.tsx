@@ -53,15 +53,15 @@ export default function ServiceCard({
       ref={innerRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className="flex h-full flex-col rounded-xl bg-carbon p-8 text-white shadow-lg will-change-transform"
+      className="flex h-full flex-col rounded-xl bg-carbon p-8 text-paper shadow-lg will-change-transform"
     >
-      <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 text-accent">
+      <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 text-accent-on-dark">
         {icon}
       </div>
       <h3 className="text-xl font-semibold">{name}</h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{description}</p>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/70">{description}</p>
       {cta && (
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-on-dark">
           {cta}
           <svg
             viewBox="0 0 24 24"

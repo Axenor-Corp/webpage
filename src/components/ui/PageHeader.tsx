@@ -17,7 +17,7 @@ export default function PageHeader({ title, subtitle, intro }: PageHeaderProps) 
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 text-xl font-medium text-accent md:text-2xl">{subtitle}</p>
+          <p className="mt-4 text-xl font-medium text-accent-text md:text-2xl">{subtitle}</p>
         )}
         {intro && (
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-carbon-soft/75">

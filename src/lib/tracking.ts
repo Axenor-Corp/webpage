@@ -40,12 +40,16 @@ export interface TrackingScopes {
 
 // Qué permitió el visitante AHORA (puede retirarlo desde el Centro de privacidad).
 const granted: TrackingScopes = { analytics: false, ads: false };
-let gtagReady = false;
+let googleConsentReady = false;
+let gtagScriptLoaded = false;
 let gaConfigured = false;
 let adsConfigured = false;
 let gtmLoaded = false;
 let metaLoaded = false;
 let vitalsReported = false;
+// Última ruta con page_view enviado, por permiso: si cambia OTRO permiso (o
+// React repite el efecto) la misma página no se registra dos veces.
+const lastPageView: Record<keyof TrackingScopes, string | null> = { analytics: null, ads: null };
 
 function injectScript(src: string): void {
   const s = document.createElement('script');
@@ -54,17 +58,35 @@ function injectScript(src: string): void {
   document.head.appendChild(s);
 }
 
-function ensureGtag(): void {
-  if (gtagReady) return;
-  gtagReady = true;
+/**
+ * Crea dataLayer y gtag y declara el Consent Mode v2 por defecto: todo
+ * denegado. Se ejecuta antes de cualquier 'config' y de gtm.js, así GA4, Ads
+ * y GTM arrancan ya con las señales; applyConsent() empuja después el 'update'.
+ */
+function ensureGoogleConsent(): void {
+  if (googleConsentReady) return;
+  googleConsentReady = true;
   window.dataLayer = window.dataLayer || [];
-  // gtag.js solo procesa objetos `arguments`; si se empuja un array (rest params)
-  // descarta el comando y GA4 nunca envía hits. Por eso no es una arrow function.
+  // gtag.js (y GTM) solo procesan objetos `arguments`; si se empuja un array
+  // (rest params) descartan el comando y GA4 nunca envía hits. Por eso no es
+  // una arrow function.
   window.gtag = function gtag() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
-  window.gtag('js', new Date());
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+}
+
+/** Carga gtag.js (GA4 y/o Google Ads) una sola vez. */
+function loadGtagScript(): void {
+  if (gtagScriptLoaded) return;
+  gtagScriptLoaded = true;
+  window.gtag?.('js', new Date());
   injectScript(
     `https://www.googletagmanager.com/gtag/js?id=${TRACKING.GA_ID || TRACKING.GOOGLE_ADS_ID}`,
   );
@@ -79,9 +101,19 @@ export function applyConsent(scopes: TrackingScopes): void {
   if (!hasTracking) return;
   granted.analytics = scopes.analytics;
   granted.ads = scopes.ads;
+  // Un permiso retirado olvida su última página: si se vuelve a conceder, la
+  // página actual se registra otra vez.
+  if (!scopes.analytics) lastPageView.analytics = null;
+  if (!scopes.ads) lastPageView.ads = null;
 
-  if (gtagReady && window.gtag) {
-    window.gtag('consent', 'update', {
+  // Consent Mode v2: la primera vez, default (todo denegado) y a continuación
+  // lo concedido. Si Google nunca se cargó y no hay nada que cargar, no se crea nada.
+  const wantsGoogle =
+    (scopes.analytics && Boolean(TRACKING.GA_ID || TRACKING.GTM_ID)) ||
+    (scopes.ads && Boolean(TRACKING.GOOGLE_ADS_ID));
+  if (wantsGoogle || googleConsentReady) {
+    ensureGoogleConsent();
+    window.gtag?.('consent', 'update', {
       analytics_storage: scopes.analytics ? 'granted' : 'denied',
       ad_storage: scopes.ads ? 'granted' : 'denied',
       ad_user_data: scopes.ads ? 'granted' : 'denied',
@@ -92,14 +124,14 @@ export function applyConsent(scopes: TrackingScopes): void {
 
   if (scopes.analytics) {
     if (TRACKING.GA_ID && !gaConfigured) {
-      ensureGtag();
+      loadGtagScript();
       gaConfigured = true;
       // SPA: desactivamos el page_view automático y lo enviamos por ruta (trackPageView).
       window.gtag?.('config', TRACKING.GA_ID, { send_page_view: false });
     }
     if (TRACKING.GTM_ID && !gtmLoaded) {
       gtmLoaded = true;
-      window.dataLayer = window.dataLayer || [];
+      // El default y el update de consentimiento ya están en dataLayer, antes de gtm.js.
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       injectScript(`https://www.googletagmanager.com/gtm.js?id=${TRACKING.GTM_ID}`);
     }
@@ -111,7 +143,7 @@ export function applyConsent(scopes: TrackingScopes): void {
 
   if (scopes.ads) {
     if (TRACKING.GOOGLE_ADS_ID && !adsConfigured) {
-      ensureGtag();
+      loadGtagScript();
       adsConfigured = true;
       window.gtag?.('config', TRACKING.GOOGLE_ADS_ID);
     }
@@ -134,33 +166,60 @@ export function applyConsent(scopes: TrackingScopes): void {
   }
 }
 
-const canGoogle = () => Boolean(window.gtag) && (granted.analytics || granted.ads);
+// gtag 'event' llega a los destinos configurados (GA4/Ads); Consent Mode filtra el resto.
+const canGoogle = () => (granted.analytics && gaConfigured) || (granted.ads && adsConfigured);
+
+/**
+ * Destinos de gtag con permiso concedido. Un gtag('event') sin send_to llega a
+ * TODOS los destinos configurados en la sesión: si el visitante retira la
+ * analítica pero mantiene la publicidad, GA4 seguiría recibiendo eventos.
+ */
+function googleDestinations(): string[] {
+  const to: string[] = [];
+  if (granted.analytics && gaConfigured) to.push(TRACKING.GA_ID);
+  if (granted.ads && adsConfigured) to.push(TRACKING.GOOGLE_ADS_ID);
+  return to;
+}
 const canMeta = () => metaLoaded && granted.ads && Boolean(window.fbq);
 
-/** Envía page_view en cada cambio de ruta del SPA. */
+/**
+ * page_view de la ruta del SPA, una vez por ruta y por permiso: si se concede
+ * un permiso nuevo, solo ese tracker recibe la página actual.
+ */
 export function trackPageView(path: string): void {
-  if (granted.analytics && gaConfigured && window.gtag) {
-    window.gtag('event', 'page_view', {
-      send_to: TRACKING.GA_ID,
-      page_path: path,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
+  if (granted.analytics && lastPageView.analytics !== path) {
+    lastPageView.analytics = path;
+    if (gaConfigured && window.gtag) {
+      window.gtag('event', 'page_view', {
+        send_to: TRACKING.GA_ID,
+        page_path: path,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+    if (gtmLoaded) window.dataLayer?.push({ event: 'page_view', page_path: path });
   }
-  if (granted.analytics && gtmLoaded) window.dataLayer?.push({ event: 'page_view', page_path: path });
-  if (canMeta()) window.fbq('track', 'PageView');
+  if (granted.ads && lastPageView.ads !== path) {
+    lastPageView.ads = path;
+    if (canMeta()) window.fbq('track', 'PageView');
+  }
 }
+
+// Meta solo recibe eventos estándar (PageView, Lead y estos): nada de scroll
+// ni de tiempo en pantalla.
+const META_STANDARD_EVENTS = new Map<string, string>([['contact_click', 'Contact']]);
 
 /** Evento personalizado (CTAs, clics, etc.). */
 export function trackEvent(name: string, params: Record<string, unknown> = {}): void {
-  if (canGoogle()) window.gtag?.('event', name, params);
+  if (canGoogle()) window.gtag?.('event', name, { ...params, send_to: googleDestinations() });
   if (granted.analytics && gtmLoaded) window.dataLayer?.push({ event: name, ...params });
-  if (canMeta()) window.fbq('trackCustom', name, params);
+  const metaEvent = META_STANDARD_EVENTS.get(name);
+  if (metaEvent && canMeta()) window.fbq('track', metaEvent);
 }
 
 /** Conversión de lead: envío del formulario "Aplicar". */
 export function trackLead(): void {
-  if (canGoogle()) window.gtag?.('event', 'generate_lead');
+  if (canGoogle()) window.gtag?.('event', 'generate_lead', { send_to: googleDestinations() });
   if (granted.ads && adsConfigured && TRACKING.GOOGLE_ADS_LABEL) {
     window.gtag?.('event', 'conversion', {
       send_to: `${TRACKING.GOOGLE_ADS_ID}/${TRACKING.GOOGLE_ADS_LABEL}`,
@@ -180,58 +239,70 @@ export function trackScrollDepth(path: string, depth: 25 | 50 | 75 | 100): void 
   trackEvent('scroll_depth', { page_path: path, depth_percentage: depth });
 }
 
-/** Abandono de Formulario (Partial Fills) */
-export function trackFormAbandonment(formId: string, lastField: string): void {
-  trackEvent('form_abandonment', { form_id: formId, last_field_focused: lastField });
-}
-
-/** Conversión Rápida (Contacto) */
-export function trackContactClick(method: 'whatsapp' | 'email'): void {
+/** Conversión rápida: clic en correo, teléfono o WhatsApp (en Meta, evento estándar Contact). */
+export function trackContactClick(method: 'email' | 'phone' | 'whatsapp'): void {
   trackEvent('contact_click', { method });
 }
 
-/** Enlaces Externos e Internos */
-export function trackLinkClick(url: string, type: 'external' | 'internal' = 'external'): void {
-  trackEvent('link_click', { link_url: url, link_type: type });
+// Cookies de GA4/gtag (_ga, _ga_<id>, _gid, _gat*), Google Ads (_gcl_*) y Meta (_fbp, _fbc).
+const TRACKING_COOKIE = /^(?:_ga(?:_.+)?|_gid|_gat.*|_gcl_.+|_fbp|_fbc)$/;
+
+/**
+ * Borra las cookies de analítica y publicidad de este navegador. Los trackers
+ * las crean en el dominio padre (p. ej. .axenorcorporations.com), así que se
+ * expiran para el host actual y para cada dominio por encima de él.
+ * Solo en el navegador (handlers), nunca en el render.
+ */
+export function clearTrackingCookies(): void {
+  const names = new Set(
+    document.cookie
+      .split(';')
+      .map((part) => part.split('=')[0].trim())
+      .filter((name) => TRACKING_COOKIE.test(name)),
+  );
+  if (names.size === 0) return;
+
+  const host = window.location.hostname;
+  // null = cookie del host sin atributo Domain. En IPs y localhost no hay padre.
+  const domains: (string | null)[] = [null];
+  if (!/^[\d.]+$/.test(host) && !host.includes(':')) {
+    const labels = host.split('.');
+    for (let i = 0; i < labels.length - 1; i++) domains.push(labels.slice(i).join('.'));
+  }
+
+  for (const name of names) {
+    for (const domain of domains) {
+      document.cookie =
+        `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/` +
+        (domain ? `; domain=${domain}` : '');
+    }
+  }
 }
 
-/** Footer Legal */
-export function trackLegalClick(doc: 'privacidad' | 'terminos'): void {
-  trackEvent('legal_click', { document: doc });
-}
-
-/** Preferencias de Idioma */
-export function trackLanguageChange(lang: string, isManual: boolean): void {
-  trackEvent('language_preference', { language: lang, manual_change: isManual });
-}
-
-/** Interacción 3D (Núcleo Criptográfico) */
-export function track3DInteraction(action: string): void {
-  trackEvent('3d_core_interaction', { action });
-}
-
-/** Web Vitals: Envío a los datalayers */
-function sendToAnalytics(metric: Metric) {
+/** Web Vitals: envío a GA4 y a GTM */
+function sendToAnalytics({ name, delta, id, value, rating }: Metric) {
   if (!granted.analytics) return;
-  const { name, delta, id, value } = metric;
 
-  // Enviarlo a GA4 directamente si gtag está activo
+  // GA4: parámetros propios por métrica (para verlos en informes hay que
+  // registrarlos como dimensiones/métricas personalizadas). `value` acumula
+  // los deltas: la suma por metric_id da el valor final de la métrica.
   if (gaConfigured && window.gtag) {
     window.gtag('event', name, {
-      event_category: 'Web Vitals',
-      // Google Analytics requires integer values for metrics
-      value: Math.round(name === 'CLS' ? delta * 1000 : delta),
-      event_label: id,
-      non_interaction: true,
+      send_to: TRACKING.GA_ID,
+      value: delta,
+      metric_id: id,
+      metric_value: value,
+      metric_delta: delta,
+      metric_rating: rating,
     });
   }
 
-  // GTM fallback
   if (gtmLoaded) window.dataLayer?.push({
     event: 'web_vitals',
     web_vitals_name: name,
     web_vitals_value: value,
     web_vitals_id: id,
+    web_vitals_rating: rating,
   });
 }
 

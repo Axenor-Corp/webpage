@@ -3,6 +3,7 @@ import PageHeader from '../components/ui/PageHeader';
 import CTABanner from '../components/ui/CTABanner';
 import { CONTACT } from '../data/company';
 import { useReveal } from '../hooks/useReveal';
+import { trackContactClick } from '../lib/tracking';
 
 function MailIcon({ className }: { className?: string }) {
   return (
@@ -39,7 +40,11 @@ export default function Contact() {
       icon: <MailIcon className="h-6 w-6" />,
       label: t('emailLabel'),
       content: (
-        <a href={`mailto:${CONTACT.email}`} className="break-all font-medium text-carbon transition-colors hover:text-accent">
+        <a
+          href={`mailto:${CONTACT.email}`}
+          onClick={() => trackContactClick('email')}
+          className="break-all font-medium text-carbon transition-colors hover:text-accent-text"
+        >
           {CONTACT.email}
         </a>
       ),
@@ -49,13 +54,18 @@ export default function Contact() {
       label: t('phoneLabel'),
       content: (
         <div className="flex flex-col items-center gap-2">
-          <a href={CONTACT.phoneHref} className="font-medium text-carbon transition-colors hover:text-accent">
+          <a
+            href={CONTACT.phoneHref}
+            onClick={() => trackContactClick('phone')}
+            className="font-medium text-carbon transition-colors hover:text-accent-text"
+          >
             {CONTACT.phoneDisplay}
           </a>
           <a
             href={CONTACT.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackContactClick('whatsapp')}
             className="text-sm font-medium text-accent-text underline-offset-4 hover:underline"
           >
             {t('whatsapp')}
@@ -80,14 +90,14 @@ export default function Contact() {
             {cards.map(({ icon, label, content }, index) => (
               <div
                 key={label}
-                className={`rounded-xl bg-white p-8 text-center shadow-sm transition-all duration-700 ease-out motion-reduce:transition-none ${
+                className={`rounded-xl bg-paper p-8 text-center shadow-sm transition-all duration-700 ease-out motion-reduce:transition-none ${
                   visible
                     ? 'translate-y-0 opacity-100'
                     : 'translate-y-10 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'
                 }`}
                 style={{ transitionDelay: `${index * 120}ms` }}
               >
-                <div className="mx-auto mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                <div className="mx-auto mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 text-accent-text">
                   {icon}
                 </div>
                 <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-carbon-soft/75">

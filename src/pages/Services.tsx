@@ -1,20 +1,14 @@
-import { Link } from '../components/ui/LocalizedLink';
 import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/ui/PageHeader';
 import CTABanner from '../components/ui/CTABanner';
 import { SERVICE_ICONS } from '../components/ui/ServiceIcons';
-import { SERVICE_ANCHORS, SERVICE_KEYS, type ServiceKey } from '../data/services';
+import { SERVICE_ANCHORS, SERVICE_KEYS } from '../data/services';
 
-/** Caso real que respalda cada servicio (namespace i18n con su `callout`). */
-const CASE_BY_SERVICE: Partial<Record<ServiceKey, { ns: 'faro' | 'hosting'; to: string }>> = {
-  ai: { ns: 'faro', to: '/casos/faro' },
-  software: { ns: 'faro', to: '/casos/faro' },
-  cloud: { ns: 'hosting', to: '/casos/autodiagnostico-emprendedores' },
-  cybersecurity: { ns: 'hosting', to: '/casos/autodiagnostico-emprendedores' },
-};
+/** Los bloques alternan paper/surface; la sección siguiente continúa la alternancia. */
+const AFTER_SERVICES_BG = SERVICE_KEYS.length % 2 === 0 ? 'bg-paper' : 'bg-surface';
 
 export default function Services() {
-  const { t } = useTranslation(['services', 'faro', 'hosting']);
+  const { t } = useTranslation('services');
 
   return (
     <>
@@ -33,15 +27,15 @@ export default function Services() {
           <section
             key={key}
             id={SERVICE_ANCHORS[key]}
-            className={`relative scroll-mt-16 py-20 ${index % 2 === 0 ? 'bg-white' : 'bg-surface'}`}
+            className={`relative scroll-mt-16 py-20 ${index % 2 === 0 ? 'bg-paper' : 'bg-surface'}`}
           >
             <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
               <div>
-                <span className="text-sm font-bold tracking-widest text-accent">
+                <span className="text-sm font-bold tracking-widest text-accent-text">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="mt-3 flex items-center gap-4">
-                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-carbon text-accent">
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-carbon text-accent-on-dark">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h2 className="text-3xl font-bold tracking-tight text-carbon">
@@ -58,7 +52,7 @@ export default function Services() {
                   {stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-carbon/15 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-carbon-soft"
+                      className="rounded-full border border-carbon/15 bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-wide text-carbon-soft"
                     >
                       {tech}
                     </span>
@@ -66,8 +60,8 @@ export default function Services() {
                 </div>
               </div>
 
-              <div className={`rounded-xl p-8 ${index % 2 === 0 ? 'bg-surface' : 'bg-white shadow-sm'}`}>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-carbon-soft/60">
+              <div className={`rounded-xl p-8 ${index % 2 === 0 ? 'bg-surface' : 'bg-paper shadow-sm'}`}>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-carbon-soft/75">
                   {t('labels.capabilities')}
                 </h3>
                 <ul className="mt-5 space-y-4">
@@ -81,34 +75,6 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                {CASE_BY_SERVICE[key] && (
-                  <Link
-                    to={CASE_BY_SERVICE[key].to}
-                    className="group mt-8 block rounded-lg border border-accent/30 bg-white p-5 shadow-sm transition hover:border-accent hover:shadow-md"
-                  >
-                    <span className="text-xs font-bold uppercase tracking-widest text-accent-text">
-                      {t(`${CASE_BY_SERVICE[key].ns}:callout.label`)}
-                    </span>
-                    <span className="mt-2 block font-semibold leading-snug text-carbon">
-                      {t(`${CASE_BY_SERVICE[key].ns}:callout.title`)}
-                    </span>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text">
-                      {t(`${CASE_BY_SERVICE[key].ns}:callout.link`)}
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-4 w-4 transition group-hover:translate-x-1"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </span>
-                  </Link>
-                )}
               </div>
             </div>
           </section>
@@ -116,7 +82,7 @@ export default function Services() {
       })}
 
       {/* Cómo empezamos */}
-      <section className="relative bg-surface py-20">
+      <section className={`relative py-20 ${AFTER_SERVICES_BG}`}>
         <div className="mx-auto max-w-3xl px-6 text-center">
           <span className="mx-auto mb-5 block h-1 w-12 bg-accent" aria-hidden="true" />
           <h2 className="text-3xl font-bold tracking-tight text-carbon">{t('pricing.title')}</h2>

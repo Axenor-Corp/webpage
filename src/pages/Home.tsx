@@ -7,14 +7,15 @@ import CTABanner from '../components/ui/CTABanner';
 import { SERVICE_ICONS } from '../components/ui/ServiceIcons';
 import { SERVICE_ANCHORS, SERVICE_KEYS } from '../data/services';
 import { useReveal } from '../hooks/useReveal';
-import FaroShowcase from '../components/faro/FaroShowcase';
+import ClientsMarquee from '../components/ui/ClientsMarquee';
+
+/** Los mismos tres pilares (y textos) que /como-trabajamos: fuente única en how.json. */
+const PILLAR_KEYS = ['context', 'ownership', 'seniority'] as const;
 
 export default function Home() {
-  const { t } = useTranslation(['home', 'services']);
+  const { t } = useTranslation(['home', 'services', 'how']);
   const services = useReveal<HTMLDivElement>(0.1);
   const how = useReveal<HTMLDivElement>(0.1);
-
-  const pillarKeys = ['context', 'ownership', 'results'] as const;
 
   return (
     <>
@@ -47,7 +48,7 @@ export default function Home() {
           <div className="mt-12 text-center">
             <Link
               to="/servicios"
-              className="inline-block rounded-md border-2 border-carbon px-8 py-3 font-semibold text-carbon transition hover:border-accent hover:text-accent"
+              className="inline-block rounded-md border-2 border-carbon px-8 py-3 font-semibold text-carbon transition hover:border-accent hover:text-accent-text"
             >
               {t('home:services.viewAll')}
             </Link>
@@ -55,15 +56,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Caso destacado: Faro, con enlace al caso completo */}
-      <FaroShowcase />
+      {/* Clientes: carrusel automático */}
+      <ClientsMarquee />
 
       {/* Teaser del modelo de trabajo */}
-      <section className="relative bg-white py-24">
+      <section className="relative bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading title={t('home:how.title')} subtitle={t('home:how.subtitle')} />
           <div ref={how.ref} className="grid gap-8 md:grid-cols-3">
-            {pillarKeys.map((key, index) => (
+            {PILLAR_KEYS.map((key, index) => (
               <article
                 key={key}
                 className={`rounded-xl border-t-4 border-accent bg-surface p-8 shadow-sm transition-all duration-700 ease-out motion-reduce:transition-none ${
@@ -74,10 +75,10 @@ export default function Home() {
                 style={{ transitionDelay: `${index * 120}ms` }}
               >
                 <h3 className="text-xl font-bold text-carbon">
-                  {t(`home:how.pillars.${key}.title`)}
+                  {t(`how:pillars.items.${key}.title`)}
                 </h3>
                 <p className="mt-3 leading-relaxed text-carbon-soft/80">
-                  {t(`home:how.pillars.${key}.text`)}
+                  {t(`how:pillars.items.${key}.text`)}
                 </p>
               </article>
             ))}
@@ -85,7 +86,7 @@ export default function Home() {
           <div className="mt-12 text-center">
             <Link
               to="/como-trabajamos"
-              className="inline-flex items-center gap-1.5 font-semibold text-accent transition hover:opacity-80"
+              className="inline-flex items-center gap-1.5 font-semibold text-accent-text underline-offset-4 transition hover:underline"
             >
               {t('home:how.link')}
               <svg

@@ -1,5 +1,10 @@
 import PageHeader from '../components/ui/PageHeader';
+import { CONTACT } from '../data/company';
 import { useLanguage } from '../hooks/useLanguage';
+import { SITE } from '../lib/seo';
+
+/** Enlaces dentro del texto legal. */
+const linkClass = 'font-medium text-accent-text underline underline-offset-4 hover:no-underline';
 
 export default function TermsAndConditions() {
   return useLanguage() === 'en' ? <TermsAndConditionsEn /> : <TermsAndConditionsEs />;
@@ -10,9 +15,10 @@ function TermsAndConditionsEs() {
     <div>
       <PageHeader title="Términos y Condiciones Generales de Uso" />
 
-      <section className="relative bg-white pb-24">
+      <section className="relative bg-paper pb-24">
         <div className="mx-auto max-w-4xl px-6">
-          <p className="text-sm text-carbon-soft/50">Fecha de vigencia: 25 de Junio de 2026</p>
+          <p className="text-sm text-carbon-soft/75">Fecha de vigencia: 25 de junio de 2026</p>
+          <p className="mt-1 text-sm text-carbon-soft/75">Última actualización: 16 de diciembre de 2026</p>
 
           <div className="mt-10 space-y-12 text-carbon-soft/80">
             <div>
@@ -24,7 +30,7 @@ function TermsAndConditionsEs() {
             <div>
               <h2 className="text-2xl font-bold text-carbon mb-4">1. Descripción del Servicio y Arquitectura</h2>
               <p className="leading-relaxed">
-                Axenor ofrece un portafolio de software, herramientas operacionales y modelos de Inteligencia Artificial. La arquitectura de nuestros Servicios opera mediante una sincronización híbrida: la información es procesada localmente en su dispositivo, pero también se almacena, procesa y sincroniza con bases de datos en la nube (como Supabase) y servidores de nuestra propiedad alojados físicamente en la ciudad de Bogotá D.C., Colombia.
+                Axenor ofrece un portafolio de software, herramientas operacionales y modelos de Inteligencia Artificial. La arquitectura de nuestros Servicios opera mediante una sincronización híbrida: la información es procesada localmente en su dispositivo, pero también se almacena, procesa y sincroniza con infraestructura en la nube de proveedores como Google Cloud Platform (GCP), Amazon Web Services (AWS) o Microsoft Azure, entre otros, según el proyecto; con bases de datos y servicios gestionados, como Supabase, entre otros; y, cuando corresponda, con servidores de nuestra propiedad. La información puede alojarse en distintas regiones según el proveedor y el proyecto.
               </p>
             </div>
 
@@ -37,9 +43,9 @@ function TermsAndConditionsEs() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-carbon mb-4">3. Uso de Inteligencia Artificial (Local y de Terceros)</h2>
+              <h2 className="text-2xl font-bold text-carbon mb-4">3. Uso de Inteligencia Artificial (Propia y de Terceros)</h2>
               <p className="leading-relaxed mb-4">
-                Nuestros Servicios implementan capacidades de Inteligencia Artificial impulsadas por modelos propietarios locales e integraciones con proveedores de infraestructura externa de primera línea, específicamente <strong>Amazon Web Services (AWS) y OpenAI</strong>. Asimismo, la plataforma puede interactuar con la IA nativa del sistema operativo de su dispositivo.
+                Nuestros Servicios implementan capacidades de Inteligencia Artificial impulsadas por modelos propios, alojados en infraestructura propia o de proveedores en la nube, e integraciones con proveedores externos de primera línea que, según el proyecto, pueden incluir proveedores de infraestructura en la nube, como Google Cloud Platform (GCP), Amazon Web Services (AWS) o Microsoft Azure, entre otros, y proveedores de modelos de inteligencia artificial, como OpenAI, Google, Anthropic o Microsoft, entre otros. Asimismo, la plataforma puede interactuar con la IA nativa del sistema operativo de su dispositivo.
               </p>
               <ul className="list-disc pl-5 space-y-4">
                 <li><strong>Resultados Probabilísticos:</strong> Los modelos de IA generan outputs basados en probabilidades estadísticas. Axenor no garantiza la precisión, exactitud, imparcialidad o idoneidad legal de las respuestas, recomendaciones o textos generados por la IA.</li>
@@ -82,8 +88,8 @@ function TermsAndConditionsEs() {
             <div>
               <h2 className="text-2xl font-bold text-carbon mb-4">7. Disposiciones Finales</h2>
               <ul className="list-disc pl-5 space-y-4">
-                <li><strong>Contacto Legal:</strong> Para notificaciones legales y comerciales relacionadas con el presente contrato, dirija sus comunicaciones a <strong>contact@axenorcorporations.com</strong>.</li>
-                <li><strong>Modificaciones:</strong> Axenor se reserva el derecho de modificar estos Términos en cualquier momento para adaptarse a nuevas regulaciones o cambios en el portafolio de productos. Se considerará que usted ha aceptado tácitamente las modificaciones si continúa utilizando la plataforma tras su publicación en el sitio web de la empresa: https://axenorcorporations.com.</li>
+                <li><strong>Contacto Legal:</strong> Para notificaciones legales y comerciales relacionadas con el presente contrato, dirija sus comunicaciones a <a href={`mailto:${CONTACT.email}`} className={linkClass}>{CONTACT.email}</a>.</li>
+                <li><strong>Modificaciones:</strong> Axenor se reserva el derecho de modificar estos Términos en cualquier momento para adaptarse a nuevas regulaciones o cambios en el portafolio de productos. Se considerará que usted ha aceptado tácitamente las modificaciones si continúa utilizando la plataforma tras su publicación en el sitio web de la empresa: <a href={SITE} className={linkClass}>{SITE}</a>.</li>
               </ul>
             </div>
           </div>
@@ -98,10 +104,11 @@ function TermsAndConditionsEn() {
     <div>
       <PageHeader title="General Terms and Conditions of Use" />
 
-      <section className="relative bg-white pb-24">
+      <section className="relative bg-paper pb-24">
         <div className="mx-auto max-w-4xl px-6">
-          <p className="text-sm text-carbon-soft/50">Effective date: June 25, 2026</p>
-          <p className="mt-2 text-sm text-carbon-soft/50">
+          <p className="text-sm text-carbon-soft/75">Effective date: June 25, 2026</p>
+          <p className="mt-1 text-sm text-carbon-soft/75">Last updated: December 16, 2026</p>
+          <p className="mt-2 text-sm text-carbon-soft/75">
             This English version is provided for convenience. In the event of any discrepancy, the Spanish version shall prevail.
           </p>
 
@@ -115,7 +122,7 @@ function TermsAndConditionsEn() {
             <div>
               <h2 className="text-2xl font-bold text-carbon mb-4">1. Service Description and Architecture</h2>
               <p className="leading-relaxed">
-                Axenor offers a portfolio of software, operational tools and Artificial Intelligence models. Our Services operate through hybrid synchronization: information is processed locally on your device, but it is also stored, processed and synchronized with cloud databases (such as Supabase) and with servers owned by us and physically hosted in Bogotá D.C., Colombia.
+                Axenor offers a portfolio of software, operational tools and Artificial Intelligence models. Our Services operate through hybrid synchronization: information is processed locally on your device, but it is also stored, processed and synchronized with cloud infrastructure from providers such as Google Cloud Platform (GCP), Amazon Web Services (AWS) or Microsoft Azure, among others, depending on the project; with managed databases and services, such as Supabase, among others; and, where applicable, with servers owned by us. Information may be hosted in different regions depending on the provider and the project.
               </p>
             </div>
 
@@ -128,9 +135,9 @@ function TermsAndConditionsEn() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-carbon mb-4">3. Use of Artificial Intelligence (Local and Third-Party)</h2>
+              <h2 className="text-2xl font-bold text-carbon mb-4">3. Use of Artificial Intelligence (Proprietary and Third-Party)</h2>
               <p className="leading-relaxed mb-4">
-                Our Services implement Artificial Intelligence capabilities powered by local proprietary models and integrations with leading external infrastructure providers, specifically <strong>Amazon Web Services (AWS) and OpenAI</strong>. The platform may also interact with the native AI of your device's operating system.
+                Our Services implement Artificial Intelligence capabilities powered by our own models, hosted on our own infrastructure or on that of cloud providers, and integrations with leading external providers which, depending on the project, may include cloud infrastructure providers, such as Google Cloud Platform (GCP), Amazon Web Services (AWS) or Microsoft Azure, among others, and artificial intelligence model providers, such as OpenAI, Google, Anthropic or Microsoft, among others. The platform may also interact with the native AI of your device's operating system.
               </p>
               <ul className="list-disc pl-5 space-y-4">
                 <li><strong>Probabilistic Results:</strong> AI models generate outputs based on statistical probabilities. Axenor does not guarantee the precision, accuracy, impartiality or legal suitability of the answers, recommendations or texts generated by the AI.</li>
@@ -173,8 +180,8 @@ function TermsAndConditionsEn() {
             <div>
               <h2 className="text-2xl font-bold text-carbon mb-4">7. Final Provisions</h2>
               <ul className="list-disc pl-5 space-y-4">
-                <li><strong>Legal Contact:</strong> For legal and commercial notices related to this agreement, address your communications to <strong>contact@axenorcorporations.com</strong>.</li>
-                <li><strong>Amendments:</strong> Axenor reserves the right to amend these Terms at any time to adapt to new regulations or changes in the product portfolio. You will be deemed to have tacitly accepted the amendments if you continue to use the platform after they are published on the company website: https://axenorcorporations.com.</li>
+                <li><strong>Legal Contact:</strong> For legal and commercial notices related to this agreement, address your communications to <a href={`mailto:${CONTACT.email}`} className={linkClass}>{CONTACT.email}</a>.</li>
+                <li><strong>Amendments:</strong> Axenor reserves the right to amend these Terms at any time to adapt to new regulations or changes in the product portfolio. You will be deemed to have tacitly accepted the amendments if you continue to use the platform after they are published on the company website: <a href={SITE} className={linkClass}>{SITE}</a>.</li>
               </ul>
             </div>
           </div>

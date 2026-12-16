@@ -1,5 +1,5 @@
 /**
- * Datos canónicos de Axenor Corporation S.A.S.
+ * Datos canónicos de Axenor Corporations S.A.S.
  * Única fuente de verdad para información de contacto, equipo y navegación.
  */
 
@@ -28,26 +28,33 @@ export const COMPANY_LINKEDIN =
 export interface TeamMember {
   name: string;
   initials: string;
-  /** clave de rol en los recursos de i18n (about:team.roles.*) */
-  roleKey: 'ceo' | 'cto' | 'legal';
+  /** clave de rol en los recursos de i18n (about:team.roles.* y team.bios.*) */
+  roleKey: 'ceo' | 'it' | 'legal';
   linkedin: string;
+  /** Quien encabeza el equipo: va al centro de la fila en escritorio (Team.tsx). */
+  lead?: boolean;
 }
 
+/**
+ * En orden de lectura (móvil, tabulación y lectores de pantalla): el CEO
+ * primero. En escritorio (3 columnas) la persona `lead` pasa al centro.
+ */
 export const TEAM: TeamMember[] = [
   {
     name: 'Nicolas Ardila Barrera',
     initials: 'NA',
     roleKey: 'ceo',
     linkedin: 'https://www.linkedin.com/in/nicolas-ardila-barrera-a79624330/',
+    lead: true,
   },
   {
     name: 'Tomas Alberto Rodriguez Peña',
     initials: 'TR',
-    roleKey: 'cto',
+    roleKey: 'it',
     linkedin: 'https://www.linkedin.com/in/tomasalbertorodriguez/',
   },
   {
-    name: 'Martin Gonzales',
+    name: 'Martin Gonzalez',
     initials: 'MG',
     roleKey: 'legal',
     linkedin:

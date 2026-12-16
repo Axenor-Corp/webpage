@@ -8,7 +8,7 @@ import { findPage, type Page, type PageId } from './routes';
 
 export const SITE = 'https://web.axenorcorporations.com';
 
-const BRAND = 'Axenor Corporation S.A.S';
+const BRAND = 'Axenor Corporations S.A.S';
 
 const OG_LOCALES: Record<Language, string> = { es: 'es_CO', en: 'en_US' };
 

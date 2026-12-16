@@ -7,7 +7,7 @@
     "title": "Nosotros",
     "subtitle": "Una firma construida sobre un estándar."
   },
-  "intro": "Axenor Corporation S.A.S es una empresa colombiana especializada en soluciones tecnológicas integrales, ubicada en Bogotá, Colombia. Combinamos experiencia, visión y tecnología para construir el futuro digital de nuestros clientes.",
+  "intro": "Axenor Corporations S.A.S es una empresa colombiana especializada en soluciones tecnológicas integrales, ubicada en Bogotá, Colombia. Combinamos experiencia, visión y tecnología para construir el futuro digital de nuestros clientes.",
   "missionTitle": "Misión",
   "mission": "Desarrollar soluciones tecnológicas de alta calidad mediante servicios de software, consultoría, y soporte técnico, fortaleciendo la transformación digital a nivel nacional e internacional.",
   "visionTitle": "Visión",
@@ -42,12 +42,12 @@
     "flipHint": "Conocer más",
     "roles": {
       "ceo": "CEO",
-      "cto": "Director de Tecnología y Seguridad",
+      "it": "Manager de IT y Ciberseguridad",
       "legal": "Asesor y Director Jurídico"
     },
     "bios": {
       "ceo": "Lidera la dirección estratégica y la visión de crecimiento de Axenor, articulando alianzas y nuevas líneas de negocio para llevar las soluciones tecnológicas de la compañía a clientes nacionales e internacionales.",
-      "cto": "Responsable de la estrategia de tecnología y seguridad de Axenor: define la arquitectura, los estándares de ingeniería y la postura de ciberseguridad que sostienen las soluciones en producción.",
+      "it": "Responsable de la estrategia de tecnología y seguridad de Axenor: define la arquitectura, los estándares de ingeniería y la postura de ciberseguridad que sostienen las soluciones en producción.",
       "legal": "Asesor y director jurídico de Axenor: estructura los marcos legales, contractuales y de cumplimiento que respaldan cada compromiso y protegen a clientes y compañía."
     }
   }

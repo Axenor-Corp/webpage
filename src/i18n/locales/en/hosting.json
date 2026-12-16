@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Case study: hosting and cybersecurity for an entrepreneur self-assessment",
+    "title": "Case study: cloud and security",
     "description": "How Axenor took a third-party app to production, secured it and ran it: cloud migration, custom domain, least privilege, backups and an orderly shutdown."
   },
   "hero": {
-    "kicker": "Case study · Cloud and cybersecurity",
+    "kicker": "Case study · Cloud · Cybersecurity",
     "title": "Self-assessment for entrepreneurs",
     "lead": "We did not build it. We took it to production, secured it and ran it.",
-    "text": "An entrepreneurship organization had a founder test built by a third party, running on a prototyping platform, with a QR code already printed and in circulation. We took over hosting and security: we migrated it to a cloud we manage, closed the gaps and kept it stable until the campaign ended.",
-    "cta": "Tell us about your case",
+    "text": "A founder test, built by a third party, was running on a prototyping platform with a QR code already printed and in circulation. We took over hosting and security: we migrated it to a cloud we manage, closed the gaps and kept it stable until the campaign ended.",
+    "cta": "Tell us your challenge",
     "ctaSecondary": "See the before and after",
     "statsLabel": "The campaign in numbers"
   },
@@ -19,7 +19,6 @@
     "sessions": { "value": "160", "label": "concurrent sessions supported" }
   },
   "facts": {
-    "client": { "label": "Client", "value": "Entrepreneurship organization (confidential)" },
     "role": { "label": "Our role", "value": "Hosting, cybersecurity and operations" },
     "app": { "label": "The application", "value": "Built by a third party" },
     "cycle": { "label": "Time scope", "value": "Migration, campaign and shutdown" }
@@ -35,7 +34,7 @@
     },
     "result": {
       "title": "The result",
-      "text": "The whole campaign ran on the new infrastructure at roughly 28 USD a month. When it ended we delivered a verified backup of everything and shut the resources down so the client stopped paying."
+      "text": "The whole campaign ran on the new infrastructure. When it ended we delivered a verified backup of everything and shut the resources down."
     }
   },
   "architecture": {
@@ -87,7 +86,7 @@
         },
         "guards": {
           "title": "Guards around it",
-          "text": "Credentials in Secret Manager and a budget with alerts at 50, 90 and 100%."
+          "text": "Credentials in Secret Manager and an instance cap that contains spikes and abuse."
         }
       }
     }
@@ -110,15 +109,15 @@
       },
       "inherited": {
         "title": "Review of what we inherited",
-        "text": "We audited permissions, costs and failures in the previous setup, and verified every finding before acting."
+        "text": "We audited permissions and failures in the previous setup, and verified every finding before acting."
       },
       "transport": {
         "title": "Encrypted traffic, own domain",
         "text": "HTTPS with a managed, auto-renewing certificate, with the campaign served from a domain under our control."
       },
-      "spend": {
-        "title": "Brakes on abuse and spend",
-        "text": "An instance cap and a budget with alerts: a traffic spike or an attack does not turn into a surprise bill."
+      "abuse": {
+        "title": "Brakes on abuse",
+        "text": "An instance cap: a traffic spike or an attack cannot scale out of control."
       }
     }
   },
@@ -129,20 +128,16 @@
         "value": "50 → 8",
         "label": "database connections, tuned to what it can actually handle"
       },
-      "cost": {
-        "value": "~28 USD",
-        "label": "a month to run, 93% of it the database"
-      },
       "scale": {
         "value": "30,000",
-        "label": "assessments a month possible with no extra compute cost"
+        "label": "assessments a month possible on the same infrastructure"
       }
     },
-    "fixes": "While taking it to production we found and fixed two issues affecting operations: a connection leak that could take the service down, and a double submit that left users stuck right after answering all 28 questions."
+    "fixes": "While taking it to production we found and fixed two issues affecting operations: a connection leak that could take the service down, and a double submit that left users stuck right after answering all 28 situations of the test."
   },
   "closure": {
     "title": "A shutdown as careful as the launch",
-    "text": "When the campaign ended we did not just switch it off. We delivered a complete, verified package so the client can restore the service whenever they want, on this cloud or another, and then shut the resources down.",
+    "text": "When the campaign ended we did not just switch it off. We delivered a complete, verified package so the service can be restored whenever needed, on this cloud or another, and then shut the resources down.",
     "items": [
       "Full database dump plus Excel-ready tables",
       "Code, exact infrastructure configuration and logs",
@@ -158,20 +153,13 @@
       "Secret Manager",
       "Artifact Registry",
       "Cloudflare DNS",
-      "Managed TLS",
-      "Budgets and alerts"
+      "Managed TLS"
     ]
   },
   "cta": {
     "title": "Do you have an app that works but is not ready for production?",
     "text": "We host it, secure it and run it, whether we built it or not.",
-    "primary": "Tell us about your case",
+    "primary": "Tell us your challenge",
     "secondary": "See cloud services"
-  },
-  "confidential": "Client under a confidentiality agreement. The app belongs to a third party, so we do not show its screens here.",
-  "callout": {
-    "label": "Real case",
-    "title": "We took a third-party app to production and secured it for 329 users",
-    "link": "Read the case"
   }
 }

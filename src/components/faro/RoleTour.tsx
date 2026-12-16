@@ -35,7 +35,7 @@ export default function RoleTour() {
         <div
           role="tablist"
           aria-label={t('tour.rolesLabel')}
-          className="mx-auto mb-12 flex max-w-xl rounded-lg bg-white p-1 shadow-sm"
+          className="mx-auto mb-12 flex max-w-xl rounded-lg bg-paper p-1 shadow-sm"
         >
           {FARO_ROLES.map((r) => (
             <button
@@ -46,7 +46,7 @@ export default function RoleTour() {
               aria-controls="faro-tour-panel"
               onClick={() => pickRole(r)}
               className={`flex-1 rounded-md px-3 py-2.5 text-sm font-semibold transition ${
-                r === role ? 'bg-carbon text-white' : 'text-carbon-soft/70 hover:text-carbon'
+                r === role ? 'bg-carbon text-paper' : 'text-carbon-soft/70 hover:text-carbon'
               }`}
             >
               {t(`roles.${r}`)}
@@ -64,10 +64,10 @@ export default function RoleTour() {
                     type="button"
                     onClick={() => setScreen(key)}
                     aria-pressed={key === screen}
-                    className={`w-full rounded-lg border-l-4 bg-white p-4 text-left transition ${
+                    className={`w-full rounded-lg border-l-4 bg-paper p-4 text-left transition ${
                       key === screen
                         ? 'border-accent shadow-md'
-                        : 'border-transparent opacity-75 hover:opacity-100'
+                        : 'border-transparent hover:border-carbon/20'
                     }`}
                   >
                     <span className="block font-semibold text-carbon">{t(`screens.${key}.title`)}</span>
@@ -96,7 +96,7 @@ export default function RoleTour() {
             className="order-first lg:sticky lg:top-24 lg:order-none"
           />
         </div>
-        <p className="mt-10 text-center text-sm text-carbon-soft/60">{t('confidential')}</p>
+        <p className="mt-10 text-center text-sm text-carbon-soft/75">{t('confidential')}</p>
       </div>
     </section>
   );

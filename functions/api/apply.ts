@@ -24,6 +24,7 @@ interface ApplyBody {
   company?: unknown;
   challenge?: unknown;
   locale?: unknown;
+  consent?: unknown; // autorización de tratamiento de datos (Ley 1581 de 2012)
   website?: unknown; // honeypot
 }
 
@@ -83,6 +84,11 @@ export const onRequestPost = async (context: RequestContext): Promise<Response> 
   } catch {
     return json({ error: 'invalid_json' }, 400);
   }
+  // JSON válido pero no objeto (p. ej. `null` o un número): sin esta guarda,
+  // leer body.website lanzaría un TypeError y la Function respondería 500.
+  if (!body || typeof body !== 'object') {
+    return json({ error: 'invalid_json' }, 400);
+  }
 
   // 3) Honeypot: si viene con valor, lo llenó un bot. Fingimos éxito y descartamos.
   if (asString(body.website).length > 0) {
@@ -99,6 +105,13 @@ export const onRequestPost = async (context: RequestContext): Promise<Response> 
   if (!name || !isEmail(email) || !challenge) {
     return json({ error: 'validation' }, 422);
   }
+  // Sin autorización previa y expresa (Ley 1581 de 2012, Decreto 1377 de 2013)
+  // no se tratan los datos: se exige el booleano true, no un valor "truthy".
+  if (body.consent !== true) {
+    return json({ error: 'consent_required' }, 422);
+  }
+  // Fecha/hora del servidor como constancia de la autorización (va en el correo).
+  const consentAt = new Date().toISOString();
 
   // 5) Configuración del remitente: fallar fuerte si falta (sin caer al sandbox
   //    onboarding@resend.dev, que bypassa SPF/DKIM/DMARC del dominio real).
@@ -111,18 +124,18 @@ export const onRequestPost = async (context: RequestContext): Promise<Response> 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #eee;">
       <div style="text-align: center; margin-bottom: 24px;">
-        <h2 style="color: #ea580c; margin: 0; font-size: 24px;">Nueva aplicación recibida</h2>
+        <h2 style="color: #a33409; margin: 0; font-size: 24px;">Nueva aplicación recibida</h2>
         <p style="color: #666; margin-top: 4px; font-size: 14px;">axenorcorporations.com</p>
       </div>
       <div style="background-color: #ffffff; padding: 24px; border-radius: 6px; border: 1px solid #e5e5e5;">
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
-            <td style="padding: 8px 0; border-bottom: 1px solid #eee; width: 100px;"><strong style="color: #444;">Nombre:</strong></td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #eee; width: 190px;"><strong style="color: #444;">Nombre:</strong></td>
             <td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #111;">${escapeHtml(name)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong style="color: #444;">Email:</strong></td>
-            <td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #111;"><a href="mailto:${escapeHtml(email)}" style="color: #ea580c; text-decoration: none;">${escapeHtml(email)}</a></td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #111;"><a href="mailto:${escapeHtml(email)}" style="color: #a33409; text-decoration: none;">${escapeHtml(email)}</a></td>
           </tr>
           ${company ? `
           <tr>
@@ -132,6 +145,10 @@ export const onRequestPost = async (context: RequestContext): Promise<Response> 
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong style="color: #444;">Idioma:</strong></td>
             <td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #111;">${locale === 'en' ? 'Inglés (en)' : 'Español (es)'}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong style="color: #444;">Autorización de tratamiento de datos:</strong></td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #111;">Sí (${consentAt})</td>
           </tr>
         </table>
         <div style="margin-top: 24px;">

@@ -4,20 +4,33 @@ import { useAppStore } from '../store/useAppStore';
 /**
  * Publica en el store el progreso de scroll dentro del primer viewport (0 → 1).
  * La escena 3D lo consume para desvanecer y desplazar la red de nodos al salir del Hero.
+ * Como mucho una lectura por frame (requestAnimationFrame), y solo escribe si el
+ * valor cambia: pasado el primer viewport el scroll ya no despierta a nadie.
  */
 export function useScrollProgress() {
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       const viewport = window.innerHeight || 1;
-      const progress = Math.min(window.scrollY / viewport, 1);
-      useAppStore.getState().setHeroProgress(progress);
+      // Acotado a 0 por abajo: el rebote del scroll en iOS da scrollY negativo.
+      const progress = Math.min(Math.max(window.scrollY / viewport, 0), 1);
+      const { heroProgress, setHeroProgress } = useAppStore.getState();
+      if (progress !== heroProgress) setHeroProgress(progress);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
   }, []);
 }

@@ -1,100 +1,131 @@
 import { create } from 'zustand';
+import { applyConsent, clearTrackingCookies } from '../lib/tracking';
 
 export interface PrivacyConsent {
   analytics: boolean;
   ads: boolean;
   aiTraining: boolean;
+  /** Decisiones automatizadas (ADMT): va siempre con aiTraining. */
   admt: boolean;
-  doNotSellShare: boolean; // CCPA
+  /** CCPA "No vender ni compartir": siempre lo contrario de `ads`. */
+  doNotSellShare: boolean;
 }
 
 export interface PrivacyState {
-  consent: PrivacyConsent | null; // null means unsettled (banner should show)
+  /** null: el visitante aún no decidió (se muestra el banner). */
+  consent: PrivacyConsent | null;
+  /** El navegador envía Global Privacy Control: la publicidad queda apagada. */
+  gpc: boolean;
   isPrivacyCenterOpen: boolean;
   setConsent: (consent: PrivacyConsent) => void;
   updateConsent: (partial: Partial<PrivacyConsent>) => void;
   openPrivacyCenter: () => void;
   closePrivacyCenter: () => void;
-  deleteAccount: () => Promise<void>;
+  /**
+   * Borra lo que el sitio guardó en ESTE navegador (preferencias y cookies de
+   * analítica/publicidad) y revoca el consentimiento: el banner vuelve a salir.
+   */
+  clearBrowserData: () => void;
 }
 
+// Única clave propia del sitio que guarda datos del visitante. La de
+// lib/chunkReload.ts (sessionStorage) es técnica y no se toca.
 const CONSENT_KEY = 'axenor_privacy_consent';
 
-function loadInitialConsent(): PrivacyConsent | null {
-  try {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored) {
-      return JSON.parse(stored) as PrivacyConsent;
-    }
-    
-    // GPC Interception: If Global Privacy Control is enabled in the browser,
-    // we default to denying ads/sharing, but leave consent unsettled to show banner
-    // or we could auto-settle. Let's auto-settle with safe defaults if GPC is present,
-    // or just leave it null so banner shows but defaults are false.
-    // The requirement: "Si recibes este header (o señal), tu código debe mutar el estado automáticamente para apagar los SDKs de publicidad sin exigirle al usuario que haga clic en tu banner."
-    // We will use navigator.globalPrivacyControl if available.
-    // @ts-expect-error - globalPrivacyControl is not standard in all TS lib typings yet
-    const gpc = typeof navigator !== 'undefined' && navigator.globalPrivacyControl;
-    if (gpc) {
-      const gpcConsent: PrivacyConsent = {
-        analytics: false,
-        ads: false,
-        aiTraining: false,
-        admt: false,
-        doNotSellShare: true, // GPC explicitly asks not to sell/share
-      };
-      localStorage.setItem(CONSENT_KEY, JSON.stringify(gpcConsent));
-      return gpcConsent;
-    }
+/** Todo denegado: lo que rige mientras no hay decisión. */
+export const DENIED_CONSENT: PrivacyConsent = {
+  analytics: false,
+  ads: false,
+  aiTraining: false,
+  admt: false,
+  doNotSellShare: true,
+};
 
-    return null;
+function detectGpc(): boolean {
+  try {
+    // globalPrivacyControl aún no está en los tipos DOM de TypeScript.
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+    return nav.globalPrivacyControl === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Deja el consentimiento coherente: con GPC no hay publicidad, y "No vender ni
+ * compartir" es siempre lo contrario de la publicidad.
+ */
+function normalize(consent: PrivacyConsent, gpc: boolean): PrivacyConsent {
+  const ads = consent.ads && !gpc;
+  return { ...consent, ads, doNotSellShare: !ads };
+}
+
+/** Consentimiento guardado; null si no hay o no se puede leer (o en el prerender). */
+function readStoredConsent(): PrivacyConsent | null {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? 'null');
+    if (!raw || typeof raw !== 'object') return null;
+    const stored = raw as Record<string, unknown>;
+    return {
+      analytics: stored.analytics === true,
+      ads: stored.ads === true,
+      aiTraining: stored.aiTraining === true,
+      admt: stored.admt === true,
+      doNotSellShare: stored.doNotSellShare === true,
+    };
   } catch {
     return null;
   }
 }
 
+function initialConsent(gpc: boolean): PrivacyConsent | null {
+  const stored = readStoredConsent();
+  if (stored) return normalize(stored, gpc);
+  // GPC: el navegador ya pidió no vender ni compartir. Se respeta sin exigir un
+  // clic en el banner (todo denegado). No se guarda, para que deje de aplicar
+  // si el visitante desactiva la señal.
+  return gpc ? DENIED_CONSENT : null;
+}
+
+const initialGpc = detectGpc();
+
 export const usePrivacyStore = create<PrivacyState>()((set, get) => ({
-  consent: loadInitialConsent(),
+  consent: initialConsent(initialGpc),
+  gpc: initialGpc,
   isPrivacyCenterOpen: false,
-  
+
   setConsent: (consent) => {
+    const next = normalize(consent, get().gpc);
     try {
-      localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
     } catch {
-      // Ignore localStorage errors
+      // Sin almacenamiento disponible: la decisión rige solo en esta visita.
     }
-    set({ consent });
+    set({ consent: next });
   },
-  
+
   updateConsent: (partial) => {
-    const current = get().consent || {
-      analytics: false,
-      ads: false,
-      aiTraining: false,
-      admt: false,
-      doNotSellShare: false,
-    };
-    const newConsent = { ...current, ...partial };
-    get().setConsent(newConsent);
+    const next = { ...(get().consent ?? DENIED_CONSENT), ...partial };
+    // "No vender ni compartir" por sí solo decide la publicidad; al revés lo
+    // resuelve normalize() en setConsent.
+    if (partial.doNotSellShare !== undefined && partial.ads === undefined) {
+      next.ads = !partial.doNotSellShare;
+    }
+    get().setConsent(next);
   },
-  
+
   openPrivacyCenter: () => set({ isPrivacyCenterOpen: true }),
   closePrivacyCenter: () => set({ isPrivacyCenterOpen: false }),
-  
-  deleteAccount: async () => {
-    // MOCK: DELETE /api/users/me
-    // Al dispararse ejecuta un webhook o función serverless que haga lo siguiente:
-    // - Elimine (o anonimice criptográficamente) la fila en Supabase.
-    // - Envíe una petición a los APIs de herramientas de terceros (ej. Segment, Mixpanel) para purgar su tracking.
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        // Devuelva un estado al cliente frontend indicándole que borre todo el almacenamiento local
-        localStorage.clear();
-        sessionStorage.clear();
-        // Reset state
-        set({ consent: null, isPrivacyCenterOpen: false });
-        resolve();
-      }, 1000);
-    });
-  }
+
+  clearBrowserData: () => {
+    // Primero se apagan los trackers, para que no vuelvan a escribir cookies.
+    applyConsent({ analytics: false, ads: false });
+    clearTrackingCookies();
+    try {
+      localStorage.removeItem(CONSENT_KEY);
+    } catch {
+      // Sin almacenamiento disponible: no había nada guardado.
+    }
+    set({ consent: get().gpc ? DENIED_CONSENT : null });
+  },
 }));

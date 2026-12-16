@@ -1,9 +1,8 @@
 /**
  * Faro: plataforma construida a la medida (y operada) por Axenor para un
  * programa de aceleración empresarial. Se presenta como caso de software a la
- * medida, no como producto de catálogo. El cliente y los participantes están bajo
- * confidencialidad: las capturas usan datos de demostración y no muestran
- * nombres reales ni logos de terceros. Textos en i18n faro:*.
+ * medida, no como producto de catálogo. Las capturas usan datos de
+ * demostración. Textos en i18n faro:*.
  */
 
 export type FaroRole = 'company' | 'mentor' | 'program';

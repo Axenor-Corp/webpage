@@ -8,7 +8,7 @@ function Arrow({ dark }: { dark: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={`mx-auto my-1 h-5 w-5 ${dark ? 'text-accent' : 'text-carbon/25'}`}
+      className={`mx-auto my-1 h-5 w-5 ${dark ? 'text-accent-on-dark' : 'text-carbon/25'}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -23,11 +23,11 @@ function Arrow({ dark }: { dark: boolean }) {
 
 function Mark({ ok }: { ok: boolean }) {
   return ok ? (
-    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-accent-on-dark" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12l5 5 9-10" />
     </svg>
   ) : (
-    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-carbon/45" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-carbon/60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
@@ -37,11 +37,11 @@ function Node({ title, children, dark }: { title: string; children: ReactNode; d
   return (
     <div
       className={`rounded-lg p-4 ${
-        dark ? 'border border-white/10 bg-white/5' : 'border border-dashed border-carbon/20 bg-surface'
+        dark ? 'border border-paper/10 bg-paper/5' : 'border border-dashed border-carbon/20 bg-surface'
       }`}
     >
-      <p className={`font-semibold ${dark ? 'text-white' : 'text-carbon/80'}`}>{title}</p>
-      <div className={`mt-1 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-carbon-soft/65'}`}>
+      <p className={`font-semibold ${dark ? 'text-paper' : 'text-carbon/80'}`}>{title}</p>
+      <div className={`mt-1 text-sm leading-relaxed ${dark ? 'text-paper/65' : 'text-carbon-soft/75'}`}>
         {children}
       </div>
     </div>
@@ -49,8 +49,8 @@ function Node({ title, children, dark }: { title: string; children: ReactNode; d
 }
 
 /**
- * Diagrama antes/después de la infraestructura: sin capturas de la app (es de
- * un tercero), lo que se muestra es lo que Axenor cambió alrededor de ella.
+ * Diagrama antes/después de la infraestructura: la misma app, y lo que Axenor
+ * cambió alrededor de ella.
  */
 export default function BeforeAfter() {
   const { t } = useTranslation('hosting');
@@ -70,8 +70,8 @@ export default function BeforeAfter() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <figure className="rounded-xl bg-white p-6 shadow-sm">
-        <figcaption className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-carbon-soft/55">
+      <figure className="rounded-xl bg-paper p-6 shadow-sm">
+        <figcaption className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-carbon-soft/75">
           {t('architecture.before.label')}
         </figcaption>
         {BEFORE_NODES.map((key, index) => (
@@ -85,7 +85,7 @@ export default function BeforeAfter() {
       </figure>
 
       <figure className="rounded-xl bg-carbon p-6 shadow-xl shadow-carbon/20">
-        <figcaption className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-accent">
+        <figcaption className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-accent-on-dark">
           {t('architecture.after.label')}
         </figcaption>
         {AFTER_NODES.map((key, index) => (

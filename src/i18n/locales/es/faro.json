@@ -2,7 +2,7 @@
   "frame": {
     "label": "Faro · plataforma de aceleración empresarial"
   },
-  "confidential": "Cliente y participantes bajo acuerdo de confidencialidad. Las capturas usan datos de demostración.",
+  "confidential": "Las capturas usan datos de demostración.",
   "roles": {
     "company": "Empresa",
     "mentor": "Mentor",
@@ -10,43 +10,36 @@
   },
   "screens": {
     "journey": {
-      "tab": "Recorrido",
       "title": "Un plano de ruta por fases",
       "text": "Cada empresa ve dónde está, qué superó y qué viene. La fase en curso abre o cierra secciones de la plataforma de forma automática.",
       "alt": "Pantalla de Faro con el recorrido de una empresa de demostración por las fases del programa"
     },
     "diagnostic": {
-      "tab": "Diagnóstico",
       "title": "Diagnóstico X-Ray con línea base",
       "text": "147 preguntas en siete áreas del negocio. Al enviarlo, la empresa recibe su madurez global, un mapa de araña y sus retos priorizados.",
       "alt": "Resultados del diagnóstico: madurez global del 60 % y mapa de araña de siete áreas"
     },
     "bootcamp": {
-      "tab": "Bootcamp",
       "title": "Lienzos estratégicos que se guardan solos",
       "text": "Nueve lienzos interactivos (Moonshot, Ansoff, Playing to Win, Propuesta de Valor, OKRs y más) con autoguardado, recuperación sin conexión y edición simultánea.",
       "alt": "Lienzo Moonshot del bootcamp con su consigna y sus pasos"
     },
     "assistant": {
-      "tab": "Asesor IA",
       "title": "Un asesor de IA que conoce la empresa",
       "text": "Responde con los documentos de la propia empresa y los cita, recuerda lo acordado entre conversaciones y trabaja en seis modos: uno automático y cinco especialistas.",
       "alt": "Conversación con el asesor de inteligencia artificial de Faro"
     },
     "mentor": {
-      "tab": "Mentor",
       "title": "El espacio del mentor",
       "text": "Diagnóstico, modelos, mentorías y actas de cada empresa asignada en un solo tablero, con vista en vivo durante las jornadas.",
       "alt": "Tablero del mentor con la madurez, los retos prioritarios y el cumplimiento de una empresa"
     },
     "console": {
-      "tab": "Consola",
       "title": "La consola del programa",
       "text": "El equipo opera toda la cohorte: fases, mentores, agenda, asistencia, encuestas y exportes, con el estado de cada empresa a la vista.",
       "alt": "Consola de administración con el listado de empresas participantes anonimizado"
     },
     "company": {
-      "tab": "Gestión",
       "title": "Gestión por empresa",
       "text": "Control de fase y módulos por empresa, y entregables oficiales en un clic: brief estratégico y perfil del empresario en PDF, Excel del diagnóstico y exportación completa.",
       "alt": "Ficha de gestión de una empresa de demostración con sus entregables en PDF y Excel"
@@ -121,32 +114,20 @@
       ]
     }
   },
-  "showcase": {
-    "kicker": "Caso destacado · Software a la medida",
-    "title": "Faro: la plataforma detrás de un programa de aceleración de 85 empresas",
-    "text": "La diseñamos y la construimos a la medida de un programa concreto, y hoy la operamos. Cada empresa hace su diagnóstico, trabaja sus modelos de negocio con un asesor de IA y avanza junto a su mentor, mientras el equipo del programa sigue toda la cohorte en tiempo real.",
-    "cta": "Ver el caso completo",
-    "ctaSecondary": "Necesito algo a mi medida",
-    "tabsLabel": "Pantallas de Faro"
-  },
   "case": {
     "meta": {
-      "title": "Caso Faro: software a la medida para un programa de aceleración",
-      "description": "Cómo Axenor diseñó y construyó a la medida Faro, la plataforma con diagnóstico, lienzos estratégicos, asesor de IA y mentorías de un programa de aceleración de 85 empresas."
+      "title": "Caso Faro: software a la medida",
+      "description": "Axenor diseñó, construyó y opera Faro, la plataforma a la medida de un programa de aceleración de 85 empresas: diagnóstico, lienzos, asesor de IA y mentorías."
     },
     "hero": {
-      "kicker": "Caso · Software a la medida",
+      "kicker": "Caso · Software a la medida · IA",
       "title": "Faro",
       "lead": "La plataforma que construimos a la medida de un programa de aceleración empresarial.",
-      "text": "Como todo lo que hacemos, Faro no salió de un catálogo: la diseñamos alrededor de la metodología de un programa concreto, con sus fases, sus instrumentos y sus roles. Hoy opera en producción con 85 empresas.",
+      "text": "Como todo lo que construimos, Faro no salió de un catálogo: la diseñamos alrededor de la metodología de un programa concreto, con sus fases, sus instrumentos y sus roles. Hoy opera en producción con 85 empresas.",
       "cta": "Cuéntanos tu reto",
       "ctaSecondary": "Recorre la plataforma"
     },
     "facts": {
-      "client": {
-        "label": "Cliente",
-        "value": "Programa de aceleración (confidencial)"
-      },
       "type": {
         "label": "Tipo de proyecto",
         "value": "Software a la medida"
@@ -203,7 +184,7 @@
     },
     "process": {
       "title": "Cómo la construimos",
-      "subtitle": "El mismo método que aplicamos en cada proyecto.",
+      "subtitle": "Nuestra forma de trabajar, aplicada a este programa.",
       "link": "Conoce cómo trabajamos",
       "items": {
         "understand": {
@@ -240,12 +221,7 @@
       "title": "¿Qué herramienta necesita tu operación?",
       "text": "Cuéntanos el problema. La diseñamos y la construimos a tu medida, de la idea a producción, y respondemos por el resultado.",
       "primary": "Cuéntanos tu reto",
-      "secondary": "Ver servicios"
+      "secondary": "Ver servicios de software"
     }
-  },
-  "callout": {
-    "label": "Caso real",
-    "title": "Faro: plataforma a la medida para un programa de aceleración de 85 empresas",
-    "link": "Ver el caso"
   }
 }

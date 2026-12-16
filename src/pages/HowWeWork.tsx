@@ -33,7 +33,7 @@ export default function HowWeWork() {
       />
 
       {/* El modelo: tres pilares */}
-      <section className="relative bg-white py-24">
+      <section className="relative bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading title={t('pillars.title')} />
           <div ref={pillars.ref} className="grid gap-8 md:grid-cols-3">
@@ -70,14 +70,14 @@ export default function HowWeWork() {
             {PHASE_KEYS.map((key, index) => (
               <article
                 key={key}
-                className={`rounded-xl bg-carbon p-8 text-white shadow-lg ${revealClass(phases.visible)}`}
+                className={`rounded-xl bg-carbon p-8 text-paper shadow-lg ${revealClass(phases.visible)}`}
                 style={{ transitionDelay: `${index * 120}ms` }}
               >
-                <span className="text-3xl font-bold text-accent">
+                <span className="text-3xl font-bold text-accent-on-dark">
                   {t(`phases.items.${key}.num`)}
                 </span>
                 <h3 className="mt-4 text-xl font-semibold">{t(`phases.items.${key}.title`)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
+                <p className="mt-3 text-sm leading-relaxed text-paper/70">
                   {t(`phases.items.${key}.text`)}
                 </p>
               </article>
@@ -87,7 +87,7 @@ export default function HowWeWork() {
       </section>
 
       {/* Reducción de riesgo */}
-      <section className="relative bg-white py-24">
+      <section className="relative bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading title={t('risk.title')} subtitle={t('risk.subtitle')} />
           <div ref={risk.ref} className="grid gap-8 md:grid-cols-2">

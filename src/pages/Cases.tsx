@@ -2,16 +2,40 @@ import { Link } from '../components/ui/LocalizedLink';
 import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/ui/PageHeader';
 import CTABanner from '../components/ui/CTABanner';
-import { FARO_ASPECT, FARO_SCREEN_SIZE, faroScreen } from '../data/faro';
+import { FARO_ASPECT, FARO_METRICS, FARO_SCREEN_SIZE, faroScreen } from '../data/faro';
+import { TOOL_ASPECT, TOOL_COVER } from '../data/autodiagnostico';
 
+/** Cifras de cada tarjeta: las mismas de la página del caso (fuente única). */
+const FARO_FIGURES = ['companies', 'canvases', 'modes'] as const;
+const HOSTING_FIGURES = ['registered', 'completed', 'reprints'] as const;
+
+/** Cada caso con su captura de portada, con el tamaño y la proporción de su propio set. */
 const CASES = [
-  { key: 'faro', to: '/casos/faro' },
-  { key: 'hosting', to: '/casos/autodiagnostico-emprendedores' },
+  { key: 'faro', to: '/casos/faro', image: faroScreen('journey').src, size: FARO_SCREEN_SIZE, aspect: FARO_ASPECT },
+  {
+    key: 'hosting',
+    to: '/casos/autodiagnostico-emprendedores',
+    image: TOOL_COVER.src,
+    size: TOOL_COVER,
+    aspect: TOOL_ASPECT,
+  },
 ] as const;
 
 /** Índice de casos: /casos */
 export default function Cases() {
-  const { t } = useTranslation('cases');
+  // faro y hosting: las cifras del índice salen de los namespaces de cada caso.
+  const { t } = useTranslation(['cases', 'faro', 'hosting']);
+
+  const figuresOf = (key: (typeof CASES)[number]['key']) =>
+    key === 'faro'
+      ? FARO_FIGURES.map((k) => ({
+          value: FARO_METRICS.find((m) => m.key === k)!.value,
+          label: t(`faro:metrics.${k}`),
+        }))
+      : HOSTING_FIGURES.map((k) => ({
+          value: t(`hosting:stats.${k}.value`),
+          label: t(`hosting:stats.${k}.label`),
+        }));
 
   return (
     <>
@@ -19,35 +43,21 @@ export default function Cases() {
 
       <section className="relative bg-surface py-20">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-2">
-          {CASES.map(({ key, to }) => {
-            const figures = t(`items.${key}.figures`, { returnObjects: true }) as {
-              value: string;
-              label: string;
-            }[];
+          {CASES.map(({ key, to, image, size, aspect }) => {
+            const figures = figuresOf(key);
             return (
               <Link
                 key={key}
                 to={to}
-                className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-xl bg-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                {key === 'faro' ? (
-                  <img
-                    src={faroScreen('journey').src}
-                    width={FARO_SCREEN_SIZE.width}
-                    height={FARO_SCREEN_SIZE.height}
-                    alt={t('items.faro.imageAlt')}
-                    className={`${FARO_ASPECT} w-full border-b border-carbon/10 object-cover object-top`}
-                  />
-                ) : (
-                  // La app de este caso es de un tercero: en vez de sus pantallas, sus cifras.
-                  <div className={`${FARO_ASPECT} flex w-full flex-col justify-center bg-carbon px-10 text-white`}>
-                    <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">
-                      {t('items.hosting.panelLabel')}
-                    </p>
-                    <p className="mt-4 text-5xl font-bold text-accent md:text-6xl">329</p>
-                    <p className="mt-1 text-white/65">{t('items.hosting.panelText')}</p>
-                  </div>
-                )}
+                <img
+                  src={image}
+                  width={size.width}
+                  height={size.height}
+                  alt={t(`items.${key}.imageAlt`)}
+                  className={`${aspect} w-full border-b border-carbon/10 object-cover object-top`}
+                />
                 <div className="flex flex-1 flex-col p-8">
                   <span className="text-xs font-bold uppercase tracking-widest text-accent-text">
                     {t(`items.${key}.tag`)}
@@ -57,7 +67,7 @@ export default function Cases() {
                   <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-carbon/10 pt-5">
                     {figures.map(({ value, label }) => (
                       <div key={label} className="flex flex-col-reverse justify-end">
-                        <dt className="mt-1 text-xs leading-snug text-carbon-soft/65">{label}</dt>
+                        <dt className="mt-1 text-xs leading-snug text-carbon-soft/75">{label}</dt>
                         <dd className="text-2xl font-bold text-accent-text">{value}</dd>
                       </div>
                     ))}
@@ -82,7 +92,7 @@ export default function Cases() {
             );
           })}
         </div>
-        <p className="mx-auto mt-12 max-w-3xl px-6 text-center text-sm leading-relaxed text-carbon-soft/65">
+        <p className="mx-auto mt-12 max-w-3xl px-6 text-center text-sm leading-relaxed text-carbon-soft/75">
           {t('note')}
         </p>
       </section>

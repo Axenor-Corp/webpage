@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import BrowserFrame from './BrowserFrame';
+import BrowserFrame from '../ui/BrowserFrame';
 import { FARO_ASPECT, FARO_SCREEN_SIZE, faroScreen, type FaroScreenKey } from '../../data/faro';
 
 interface ScreenStageProps {
@@ -20,7 +20,7 @@ export default function ScreenStage({ keys, active, className, id }: ScreenStage
 
   return (
     <BrowserFrame label={t('frame.label')} className={className}>
-      <div id={id} role="tabpanel" className={`relative ${FARO_ASPECT} bg-white`}>
+      <div id={id} role="tabpanel" className={`relative ${FARO_ASPECT} bg-paper`}>
         {keys.map((key) => {
           const on = key === active;
           return (

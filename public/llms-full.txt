@@ -1,8 +1,8 @@
-# Axenor Corporation S.A.S: referencia completa / full reference
+# Axenor Corporations S.A.S: referencia completa / full reference
 
 > Firma de soluciones tecnológicas integrales por un equipo de ingeniería con sede en Bogotá, Colombia, con el modelo Forward Deployed. / A firm for integral technology solutions by an engineering team based in Bogotá, Colombia, using the Forward Deployed model.
 
-Axenor Corporation S.A.S es una empresa colombiana con sede en Bogotá / is a Colombian company based in Bogotá. No afiliada a otras entidades de nombre similar / Not affiliated with other entities of a similar name.
+Axenor Corporations S.A.S es una empresa colombiana con sede en Bogotá / is a Colombian company based in Bogotá. No afiliada a otras entidades de nombre similar / Not affiliated with other entities of a similar name.
 Sitio / Site: https://web.axenorcorporations.com (español) · https://web.axenorcorporations.com/en (English)
 Contacto / Contact: contact@axenorcorporations.com · +57 314 814 8026 · https://www.linkedin.com/company/axenorcorporations/
 Bogotá, Colombia · horario del Este / U.S. Eastern Time (ET).
@@ -27,7 +27,7 @@ Stack: Redes, Virtualización, Alta disponibilidad, Backup, DRP.
 
 ### Cloud
 Arquitectura, migración y optimización de cargas de trabajo en entornos de nube pública, privada e híbrida. La nube no es un destino: es un modelo operativo.
-Stack: AWS, Azure, IaC, CI/CD, FinOps.
+Stack: GCP, AWS, Azure, IaC, CI/CD, FinOps.
 
 ### Servicios críticos
 Operación y soporte de sistemas de misión crítica con continuidad de negocio y cumplimiento de acuerdos de nivel de servicio (SLA). Hay sistemas que no pueden detenerse; los operamos con monitoreo permanente y SLA que se miden y se cumplen.
@@ -39,11 +39,11 @@ Stack: Web, Móvil, APIs, Integraciones, QA.
 
 ## Casos
 ### Faro: plataforma a la medida para un programa de aceleración
-Plataforma diseñada, construida y operada por Axenor alrededor de la metodología de un programa de aceleración empresarial (cliente confidencial), en producción con 85 empresas. Tres espacios (empresa, mentor y equipo del programa): diagnóstico X-Ray de 147 preguntas en 7 áreas con línea base, recorrido por fases, bootcamp con 9 lienzos estratégicos con autoguardado, asesor de IA que responde con los documentos de cada empresa (6 modos), mentorías con actas y aprobación, agenda, encuestas y exportes. Aislamiento entre empresas en la base de datos con 121 políticas de seguridad a nivel de fila. Stack: Next.js, React 19, TypeScript, PostgreSQL con pgvector, Google Cloud Run, Vertex AI (Gemini), PWA e iOS.
+Plataforma diseñada, construida y operada por Axenor alrededor de la metodología de un programa de aceleración empresarial, en producción con 85 empresas. Tres espacios (empresa, mentor y equipo del programa): diagnóstico X-Ray de 147 preguntas en 7 áreas con línea base, recorrido por fases, bootcamp con 9 lienzos estratégicos con autoguardado, asesor de IA que responde con los documentos de cada empresa (6 modos), mentorías con actas y aprobación, agenda, encuestas y exportes. Aislamiento entre empresas en la base de datos con 121 políticas de seguridad a nivel de fila. Stack: Next.js, React 19, TypeScript, PostgreSQL con pgvector, Google Cloud Run, Vertex AI (Gemini), PWA e iOS.
 URL: https://web.axenorcorporations.com/casos/faro
 
 ### Autodiagnóstico para emprendedores: alojamiento y ciberseguridad
-Axenor no desarrolló esta aplicación: la llevó a producción, la aseguró y la operó. Era un test para fundadores hecho por un tercero sobre una plataforma de prototipado, con un QR ya impreso. Migración a Google Cloud (Cloud Run y Cloud SQL con PostgreSQL 17), redirección permanente del QR sin romper enlaces, dominio propio con TLS administrado, rol de base de datos de mínimo privilegio, copias automáticas y protección contra borrado, secretos en Secret Manager, presupuesto con alertas y capacidad ajustada (de 50 a 8 conexiones, 160 sesiones simultáneas). Resultado: 329 registros y 191 diagnósticos completos, operación por unos 28 USD al mes y cierre con respaldo completo verificado.
+Axenor no desarrolló esta aplicación: la llevó a producción, la aseguró y la operó. Era un test para fundadores hecho por un tercero sobre una plataforma de prototipado, con un QR ya impreso. Migración a Google Cloud (Cloud Run y Cloud SQL con PostgreSQL 17), redirección permanente del QR sin romper enlaces, dominio propio con TLS administrado, rol de base de datos de mínimo privilegio, copias automáticas y protección contra borrado, secretos en Secret Manager, tope de instancias y capacidad ajustada (de 50 a 8 conexiones, 160 sesiones simultáneas). Resultado: 329 registros y 191 diagnósticos completos, y cierre con respaldo completo verificado.
 URL: https://web.axenorcorporations.com/casos/autodiagnostico-emprendedores
 
 ## Cómo trabajamos
@@ -55,7 +55,7 @@ Reducción de riesgo: visibilidad continua, hitos cortos, entregables medibles y
 Misión: desarrollar soluciones tecnológicas de alta calidad mediante servicios de software, consultoría y soporte técnico, fortaleciendo la transformación digital a nivel nacional e internacional.
 Visión: consolidarnos en los próximos 5 años como líderes en innovación tecnológica, reconocidos por la excelencia en soluciones de software, infraestructura y servicios integrales.
 Principios: dueños del resultado; la prueba antes que el claim; profundidad sobre volumen; transparencia técnica.
-Equipo: Nicolas Ardila Barrera (CEO), Tomas Alberto Rodriguez Peña (Director de Tecnología y Seguridad), Martin Gonzales (Asesor y Director Jurídico).
+Equipo: Nicolas Ardila Barrera (CEO), Tomas Alberto Rodriguez Peña (Manager de IT y Ciberseguridad), Martin Gonzalez (Asesor y Director Jurídico).
 
 ## Insights
 Índice: https://web.axenorcorporations.com/insights
@@ -108,7 +108,7 @@ Stack: Networking, Virtualization, High availability, Backup, DRP.
 
 ### Cloud
 Architecture, migration and optimization of workloads across public, private and hybrid cloud environments. The cloud is not a destination: it is an operating model.
-Stack: AWS, Azure, IaC, CI/CD, FinOps.
+Stack: GCP, AWS, Azure, IaC, CI/CD, FinOps.
 
 ### Critical services
 Operation and support of mission-critical systems with business continuity and service level agreement (SLA) compliance. Some systems cannot stop; we operate them with permanent monitoring and SLAs that are measured and met.
@@ -120,11 +120,11 @@ Stack: Web, Mobile, APIs, Integrations, QA.
 
 ## Case studies
 ### Faro: a custom platform for an acceleration program
-Platform designed, built and run by Axenor around the methodology of a business acceleration program (confidential client), in production with 85 companies. Three workspaces (company, mentor and program team): 147-question X-Ray diagnostic across 7 areas with a baseline, phase journey, a bootcamp with 9 auto-saving strategy canvases, an AI advisor that answers from each company's documents (6 modes), mentoring with approved minutes, scheduling, surveys and exports. Isolation between companies enforced in the database with 121 row-level security policies. Stack: Next.js, React 19, TypeScript, PostgreSQL with pgvector, Google Cloud Run, Vertex AI (Gemini), PWA and iOS.
+Platform designed, built and run by Axenor around the methodology of a business acceleration program, in production with 85 companies. Three workspaces (company, mentor and program team): 147-question X-Ray diagnostic across 7 areas with a baseline, phase journey, a bootcamp with 9 auto-saving strategy canvases, an AI advisor that answers from each company's documents (6 modes), mentoring with approved minutes, scheduling, surveys and exports. Isolation between companies enforced in the database with 121 row-level security policies. Stack: Next.js, React 19, TypeScript, PostgreSQL with pgvector, Google Cloud Run, Vertex AI (Gemini), PWA and iOS.
 URL: https://web.axenorcorporations.com/en/cases/faro
 
 ### Self-assessment for entrepreneurs: hosting and cybersecurity
-Axenor did not build this app: it took it to production, secured it and ran it. It was a founder test built by a third party on a prototyping platform, with a QR code already printed. Migration to Google Cloud (Cloud Run and Cloud SQL with PostgreSQL 17), a permanent QR redirect without breaking links, a custom domain with managed TLS, a least-privilege database role, automatic backups and deletion protection, secrets in Secret Manager, a budget with alerts and tuned capacity (from 50 to 8 connections, 160 concurrent sessions). Result: 329 sign-ups and 191 completed assessments, about 28 USD a month to run, and a shutdown with a complete verified backup.
+Axenor did not build this app: it took it to production, secured it and ran it. It was a founder test built by a third party on a prototyping platform, with a QR code already printed. Migration to Google Cloud (Cloud Run and Cloud SQL with PostgreSQL 17), a permanent QR redirect without breaking links, a custom domain with managed TLS, a least-privilege database role, automatic backups and deletion protection, secrets in Secret Manager, an instance cap and tuned capacity (from 50 to 8 connections, 160 concurrent sessions). Result: 329 sign-ups and 191 completed assessments, and a shutdown with a complete verified backup.
 URL: https://web.axenorcorporations.com/en/cases/entrepreneur-self-assessment
 
 ## How we work
@@ -136,7 +136,7 @@ Risk reduction: continuous visibility, short milestones, measurable deliverables
 Mission: to develop high-quality technology solutions through software services, consulting and technical support, strengthening digital transformation nationally and internationally.
 Vision: to consolidate within the next 5 years as leaders in technology innovation, recognized for excellence in software, infrastructure and integral services.
 Principles: owners of the result; proof before the claim; depth over volume; technical transparency.
-Team: Nicolas Ardila Barrera (CEO), Tomas Alberto Rodriguez Peña (Director of Technology and Security), Martin Gonzales (Legal Counsel and Director).
+Team: Nicolas Ardila Barrera (CEO), Tomas Alberto Rodriguez Peña (IT & Cybersecurity Manager), Martin Gonzalez (Legal Advisor and Director).
 
 ## Insights
 Index: https://web.axenorcorporations.com/en/insights

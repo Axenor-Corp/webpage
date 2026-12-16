@@ -2,7 +2,7 @@
   "frame": {
     "label": "Faro · business acceleration platform"
   },
-  "confidential": "Client and participants are under a confidentiality agreement. Screenshots use demo data.",
+  "confidential": "Screenshots use demo data.",
   "roles": {
     "company": "Company",
     "mentor": "Mentor",
@@ -10,43 +10,36 @@
   },
   "screens": {
     "journey": {
-      "tab": "Journey",
       "title": "A phase-by-phase roadmap",
       "text": "Each company sees where it stands, what it has completed and what comes next. The current phase opens or closes parts of the platform automatically.",
       "alt": "Faro screen showing a demo company's journey through the program phases"
     },
     "diagnostic": {
-      "tab": "Diagnostic",
       "title": "X-Ray diagnostic with a baseline",
       "text": "147 questions across seven business areas. On submission the company gets its overall maturity, a radar map and its prioritized challenges.",
       "alt": "Diagnostic results: 60% overall maturity and a seven-area radar map"
     },
     "bootcamp": {
-      "tab": "Bootcamp",
       "title": "Strategy canvases that save themselves",
       "text": "Nine interactive canvases (Moonshot, Ansoff, Playing to Win, Value Proposition, OKRs and more) with autosave, offline recovery and simultaneous editing.",
       "alt": "Bootcamp Moonshot canvas with its prompt and steps"
     },
     "assistant": {
-      "tab": "AI advisor",
       "title": "An AI advisor that knows the company",
       "text": "It answers from the company's own documents and cites them, remembers what was agreed across conversations and works in six modes: one automatic and five specialists.",
       "alt": "Conversation with Faro's artificial intelligence advisor"
     },
     "mentor": {
-      "tab": "Mentor",
       "title": "The mentor workspace",
       "text": "Diagnostic, models, mentoring sessions and minutes for every assigned company on one board, with a live view during workshops.",
       "alt": "Mentor board with a company's maturity, priority challenges and compliance"
     },
     "console": {
-      "tab": "Console",
       "title": "The program console",
       "text": "The team runs the whole cohort: phases, mentors, schedule, attendance, surveys and exports, with every company's status in sight.",
       "alt": "Admin console with an anonymized list of participating companies"
     },
     "company": {
-      "tab": "Management",
       "title": "Per-company management",
       "text": "Phase and module control per company, plus official deliverables in one click: strategic brief and founder profile as PDF, diagnostic workbook and full export.",
       "alt": "Management view of a demo company with its PDF and Excel deliverables"
@@ -121,32 +114,20 @@
       ]
     }
   },
-  "showcase": {
-    "kicker": "Featured case · Custom software",
-    "title": "Faro: the platform behind an 85-company acceleration program",
-    "text": "We designed and built it around one specific program, and we run it today. Each company completes its diagnostic, works on its business models with an AI advisor and moves forward with its mentor, while the program team follows the whole cohort in real time.",
-    "cta": "Read the full case",
-    "ctaSecondary": "I need something custom",
-    "tabsLabel": "Faro screens"
-  },
   "case": {
     "meta": {
-      "title": "Faro case study: custom software for an acceleration program",
-      "description": "How Axenor custom-designed and built Faro, the platform with diagnostics, strategy canvases, an AI advisor and mentoring for an 85-company acceleration program."
+      "title": "Faro case study: custom software",
+      "description": "How Axenor designed, built and runs Faro, the custom platform for an 85-company acceleration program: diagnostics, canvases, an AI advisor and mentoring."
     },
     "hero": {
-      "kicker": "Case study · Custom software",
+      "kicker": "Case study · Custom software · AI",
       "title": "Faro",
       "lead": "The platform we custom-built for a business acceleration program.",
-      "text": "Like everything we do, Faro did not come out of a catalog: we designed it around one program's methodology, with its phases, its instruments and its roles. Today it runs in production with 85 companies.",
+      "text": "Like everything we build, Faro did not come out of a catalog: we designed it around one program's methodology, with its phases, its instruments and its roles. Today it runs in production with 85 companies.",
       "cta": "Tell us your challenge",
       "ctaSecondary": "Tour the platform"
     },
     "facts": {
-      "client": {
-        "label": "Client",
-        "value": "Acceleration program (confidential)"
-      },
       "type": {
         "label": "Project type",
         "value": "Custom software"
@@ -203,7 +184,7 @@
     },
     "process": {
       "title": "How we built it",
-      "subtitle": "The same method we apply to every project.",
+      "subtitle": "Our way of working, applied to this program.",
       "link": "See how we work",
       "items": {
         "understand": {
@@ -240,12 +221,7 @@
       "title": "What tool does your operation need?",
       "text": "Tell us the problem. We design and build it to fit you, from idea to production, and we stand behind the result.",
       "primary": "Tell us your challenge",
-      "secondary": "See services"
+      "secondary": "See software services"
     }
-  },
-  "callout": {
-    "label": "Real case",
-    "title": "Faro: a custom platform for an 85-company acceleration program",
-    "link": "Read the case"
   }
 }

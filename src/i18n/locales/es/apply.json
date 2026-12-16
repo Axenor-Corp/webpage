@@ -18,7 +18,8 @@
     "confirmation": "¡Recibimos tu aplicación! La leemos personalmente y te respondemos en un máximo de 3 días hábiles.",
     "error": "No pudimos enviar tu aplicación. Inténtalo de nuevo en un momento o escríbenos a contact@axenorcorporations.com.",
     "note": "No usamos formularios automáticos ni filtros de palabras clave: tu aplicación la lee una persona, no un bot.",
-    "emailSubject": "Aplicación: {{name}}"
+    "consent": "Autorizo a Axenor Corporations S.A.S a tratar mis datos personales para responder a mi solicitud, conforme a la <policy>Política de privacidad<newTab> (se abre en una pestaña nueva)</newTab></policy>.",
+    "consentError": "Para enviar tu aplicación necesitamos tu autorización para tratar tus datos personales."
   },
   "steps": {
     "title": "Qué sigue después",

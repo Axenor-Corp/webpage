@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
     <div className="flex items-center gap-1.5" role="group" aria-label="Idioma / Language">
       {LANGUAGES.map((lng, index) => (
         <span key={lng} className="flex items-center gap-1.5">
-          {index > 0 && <span className="text-white/30">/</span>}
+          {index > 0 && <span className="text-paper/30" aria-hidden="true">/</span>}
           <Link
             to={alternatePath(pathname, lng)}
             locale={lng}
@@ -27,8 +27,8 @@ export default function LanguageSwitcher() {
             hrefLang={lng}
             aria-current={current === lng ? 'true' : undefined}
             aria-label={lng === 'es' ? 'Español' : 'English'}
-            className={`text-sm uppercase tracking-wider transition-colors hover:text-accent ${
-              current === lng ? 'font-semibold text-accent' : 'text-white/70'
+            className={`text-sm uppercase tracking-wider transition-colors hover:text-accent-on-dark ${
+              current === lng ? 'font-semibold text-accent-on-dark' : 'text-paper/70'
             }`}
           >
             {lng}

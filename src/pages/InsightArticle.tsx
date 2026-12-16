@@ -8,7 +8,7 @@ import { formatDate, plainText, readingMinutes, type ArticleFaq, type ArticleSec
 import { articlePath, findArticle, localizePath } from '../lib/routes';
 import { SITE } from '../lib/seo';
 
-const BRAND = 'Axenor Corporation S.A.S';
+const BRAND = 'Axenor Corporations S.A.S';
 
 /**
  * Artículo de /insights/<slug> (y /en/insights/<slug>). Título, descripción y
@@ -113,7 +113,7 @@ export default function InsightArticle() {
           </div>
         </header>
 
-        <div className="relative bg-white pb-24 pt-14">
+        <div className="relative bg-paper pb-24 pt-14">
           <div className="mx-auto max-w-3xl px-6">
             <nav aria-labelledby="toc-title" className="rounded-xl bg-surface p-6 md:p-8">
               <p id="toc-title" className="text-xs font-bold uppercase tracking-widest text-accent-text">
@@ -170,7 +170,7 @@ export default function InsightArticle() {
 
             <Link
               to="/insights"
-              className="mt-16 inline-flex items-center gap-2 font-semibold text-accent-text transition-colors hover:text-accent"
+              className="mt-16 inline-flex items-center gap-2 font-semibold text-accent-text transition-colors hover:text-carbon"
             >
               <svg
                 viewBox="0 0 24 24"

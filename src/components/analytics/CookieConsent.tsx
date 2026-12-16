@@ -5,16 +5,20 @@ import { usePrivacyStore } from '../../store/usePrivacyStore';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
-  const { consent, setConsent } = usePrivacyStore();
+  const consent = usePrivacyStore((s) => s.consent);
+  const setConsent = usePrivacyStore((s) => s.setConsent);
+  const isPrivacyCenterOpen = usePrivacyStore((s) => s.isPrivacyCenterOpen);
   const [showPreferences, setShowPreferences] = useState(false);
-  
+
   const [localConsent, setLocalConsent] = useState({
     analytics: false,
     ads: false,
     aiTraining: false,
   });
 
-  if (consent !== null) return null;
+  // El Centro de privacidad es modal: mientras está abierto el banner se oculta
+  // para no taparlo, y vuelve al cerrarlo si sigue sin haber decisión.
+  if (consent !== null || isPrivacyCenterOpen) return null;
 
   const handleAcceptAll = () => {
     setConsent({
@@ -41,8 +45,8 @@ export default function CookieConsent() {
       analytics: localConsent.analytics,
       ads: localConsent.ads,
       aiTraining: localConsent.aiTraining,
-      admt: localConsent.aiTraining, // usually paired
-      doNotSellShare: !localConsent.ads, // if ads is false, we don't sell/share
+      admt: localConsent.aiTraining, // ADMT va con el entrenamiento de IA
+      doNotSellShare: !localConsent.ads, // sin publicidad no se vende ni comparte
     });
   };
 
@@ -50,16 +54,16 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label={t('cookies.label')}
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/10 bg-carbon/95 p-4 shadow-2xl backdrop-blur-md md:p-6"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-paper/10 bg-carbon/95 p-4 shadow-2xl backdrop-blur-md md:p-6"
     >
       <div className="mx-auto max-w-6xl">
         {!showPreferences ? (
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="text-sm leading-relaxed text-white/80 md:max-w-2xl">
+            <p className="text-sm leading-relaxed text-paper/80 md:max-w-2xl">
               {t('cookies.text')}{' '}
               <Link
                 to="/legal/privacidad"
-                className="font-medium text-accent underline-offset-4 hover:underline"
+                className="font-medium text-accent-on-dark underline-offset-4 hover:underline"
               >
                 {t('cookies.policy')}
               </Link>
@@ -68,21 +72,21 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={() => setShowPreferences(true)}
-                className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/10"
+                className="rounded-md border border-paper/20 px-4 py-2.5 text-sm font-semibold text-paper/90 transition hover:bg-paper/10"
               >
                 {t('cookies.preferences')}
               </button>
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="rounded-md border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent"
+                className="rounded-md border border-paper/30 px-4 py-2.5 text-sm font-semibold text-paper transition hover:border-accent hover:text-accent-on-dark"
               >
                 {t('cookies.rejectAll')}
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-accent/90"
+                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent shadow-lg shadow-accent/20 transition hover:bg-accent/90"
               >
                 {t('cookies.acceptAll')}
               </button>
@@ -91,14 +95,14 @@ export default function CookieConsent() {
         ) : (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">{t('cookies.prefsTitle')}</h3>
-              <button type="button" onClick={() => setShowPreferences(false)} className="text-sm text-white/60 hover:text-white">{t('cookies.back')}</button>
+              <h3 className="text-lg font-semibold text-paper">{t('cookies.prefsTitle')}</h3>
+              <button type="button" onClick={() => setShowPreferences(false)} className="text-sm text-paper/60 hover:text-paper">{t('cookies.back')}</button>
             </div>
             
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-lg border border-white/10 bg-white/5 p-4">
+              <div className="rounded-lg border border-paper/10 bg-paper/5 p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-white">{t('cookies.analytics')}</span>
+                  <span className="font-medium text-paper">{t('cookies.analytics')}</span>
                   <label className="relative inline-flex cursor-pointer items-center">
                     <input 
                       type="checkbox" 
@@ -107,15 +111,15 @@ export default function CookieConsent() {
                       checked={localConsent.analytics}
                       onChange={(e) => setLocalConsent({ ...localConsent, analytics: e.target.checked })}
                     />
-                    <div className="peer h-5 w-9 rounded-full bg-white/20 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"></div>
+                    <div className="peer h-5 w-9 rounded-full bg-paper/20 ring-1 ring-inset ring-paper/40 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-surface after:bg-paper after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-on-accent peer-checked:after:bg-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-focus-visible:ring-5 peer-focus-visible:ring-paper"></div>
                   </label>
                 </div>
-                <p className="text-xs text-white/60">{t('cookies.analyticsDesc')}</p>
+                <p className="text-xs text-paper/60">{t('cookies.analyticsDesc')}</p>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/5 p-4">
+              <div className="rounded-lg border border-paper/10 bg-paper/5 p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-white">{t('cookies.ads')}</span>
+                  <span className="font-medium text-paper">{t('cookies.ads')}</span>
                   <label className="relative inline-flex cursor-pointer items-center">
                     <input 
                       type="checkbox" 
@@ -124,15 +128,15 @@ export default function CookieConsent() {
                       checked={localConsent.ads}
                       onChange={(e) => setLocalConsent({ ...localConsent, ads: e.target.checked })}
                     />
-                    <div className="peer h-5 w-9 rounded-full bg-white/20 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"></div>
+                    <div className="peer h-5 w-9 rounded-full bg-paper/20 ring-1 ring-inset ring-paper/40 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-surface after:bg-paper after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-on-accent peer-checked:after:bg-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-focus-visible:ring-5 peer-focus-visible:ring-paper"></div>
                   </label>
                 </div>
-                <p className="text-xs text-white/60">{t('cookies.adsDesc')}</p>
+                <p className="text-xs text-paper/60">{t('cookies.adsDesc')}</p>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/5 p-4">
+              <div className="rounded-lg border border-paper/10 bg-paper/5 p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-white">{t('cookies.aiTraining')}</span>
+                  <span className="font-medium text-paper">{t('cookies.aiTraining')}</span>
                   <label className="relative inline-flex cursor-pointer items-center">
                     <input 
                       type="checkbox" 
@@ -141,10 +145,10 @@ export default function CookieConsent() {
                       checked={localConsent.aiTraining}
                       onChange={(e) => setLocalConsent({ ...localConsent, aiTraining: e.target.checked })}
                     />
-                    <div className="peer h-5 w-9 rounded-full bg-white/20 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"></div>
+                    <div className="peer h-5 w-9 rounded-full bg-paper/20 ring-1 ring-inset ring-paper/40 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-surface after:bg-paper after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-checked:after:border-on-accent peer-checked:after:bg-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-focus-visible:ring-5 peer-focus-visible:ring-paper"></div>
                   </label>
                 </div>
-                <p className="text-xs text-white/60">{t('cookies.aiTrainingDesc')}</p>
+                <p className="text-xs text-paper/60">{t('cookies.aiTrainingDesc')}</p>
               </div>
             </div>
 
@@ -152,14 +156,14 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="rounded-md border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent"
+                className="rounded-md border border-paper/30 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-accent hover:text-accent-on-dark"
               >
                 {t('cookies.rejectAll')}
               </button>
               <button
                 type="button"
                 onClick={handleSavePreferences}
-                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-accent/90"
+                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent shadow-lg shadow-accent/20 transition hover:bg-accent/90"
               >
                 {t('cookies.save')}
               </button>

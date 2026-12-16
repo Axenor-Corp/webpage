@@ -28,7 +28,7 @@ export default function About() {
       />
 
       {/* Misión y Visión (textos canónicos) */}
-      <section className="relative bg-white py-24">
+      <section className="relative bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div ref={cards.ref} className="grid gap-8 md:grid-cols-2">
             {(
@@ -58,7 +58,7 @@ export default function About() {
             {PRINCIPLE_KEYS.map((key, index) => (
               <article
                 key={key}
-                className={`flex items-start gap-5 rounded-xl bg-white p-8 shadow-sm ${revealClass(principles.visible)}`}
+                className={`flex items-start gap-5 rounded-xl bg-paper p-8 shadow-sm ${revealClass(principles.visible)}`}
                 style={{ transitionDelay: `${index * 120}ms` }}
               >
                 <span className="mt-1.5 h-3 w-3 shrink-0 rotate-45 bg-accent" aria-hidden="true" />

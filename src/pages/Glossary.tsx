@@ -43,14 +43,14 @@ export default function Glossary() {
         intro={t('header.intro')}
       />
 
-      <section className="relative bg-white pb-24">
+      <section className="relative bg-paper pb-24">
         <div className="mx-auto max-w-4xl px-6">
           {categories.map((category) => {
             const items = terms.filter((term) => term.category === category);
             if (items.length === 0) return null;
             return (
               <div key={category} className="mb-16">
-                <h2 className="mb-8 border-b border-carbon/10 pb-3 text-sm font-bold uppercase tracking-widest text-accent">
+                <h2 className="mb-8 border-b border-carbon/10 pb-3 text-sm font-bold uppercase tracking-widest text-accent-text">
                   {category}
                 </h2>
                 <dl className="space-y-10">
@@ -58,7 +58,7 @@ export default function Glossary() {
                     <div key={term.slug} id={term.slug} className="scroll-mt-24">
                       <dt className="text-xl font-bold text-carbon">{term.term}</dt>
                       <dd className="mt-2 leading-relaxed text-carbon-soft/85">{term.short}</dd>
-                      <dd className="mt-2 text-sm leading-relaxed text-carbon-soft/60">{term.body}</dd>
+                      <dd className="mt-2 text-sm leading-relaxed text-carbon-soft/75">{term.body}</dd>
                     </div>
                   ))}
                 </dl>

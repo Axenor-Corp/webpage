@@ -9,8 +9,7 @@
     "intro": "Nos organizamos por capacidad, no por industria. La especificidad la da el trabajo: el problema real, sus restricciones y sus datos, no una plantilla por sector."
   },
   "labels": {
-    "capabilities": "Capacidades",
-    "stack": "Stack y prácticas"
+    "capabilities": "Capacidades"
   },
   "items": {
     "ai": {
@@ -63,7 +62,7 @@
         "Optimización de costos (FinOps) y de rendimiento de las cargas",
         "Seguridad y gobierno de los entornos de nube desde el diseño"
       ],
-      "stack": ["AWS", "Azure", "IaC", "CI/CD", "FinOps"]
+      "stack": ["GCP", "AWS", "Azure", "IaC", "CI/CD", "FinOps"]
     },
     "critical": {
       "name": "Servicios críticos",

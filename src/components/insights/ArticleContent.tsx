@@ -84,7 +84,7 @@ function ComparisonTable({ caption, head, rows }: ComparisonTableProps) {
   const last = head.length - 1;
   return (
     <figure>
-      <figcaption id={captionId} className="mb-3 text-sm text-carbon-soft/65">
+      <figcaption id={captionId} className="mb-3 text-sm text-carbon-soft/75">
         {caption}
       </figcaption>
       <div className="overflow-x-auto" role="region" aria-labelledby={captionId} tabIndex={0}>
@@ -99,7 +99,7 @@ function ComparisonTable({ caption, head, rows }: ComparisonTableProps) {
                   key={cell || index}
                   scope="col"
                   className={`px-4 py-3 font-semibold ${
-                    index === last ? 'bg-accent-text text-white' : 'bg-carbon text-white'
+                    index === last ? 'bg-accent text-on-accent' : 'bg-carbon text-paper'
                   } ${index === 0 ? 'sticky left-0 z-10 rounded-tl-lg' : ''} ${index === last ? 'rounded-tr-lg' : ''}`}
                 >
                   {cell}

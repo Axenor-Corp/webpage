@@ -19,13 +19,13 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/servicios"
-            className="rounded-md bg-accent px-8 py-3 font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90"
+            className="rounded-md bg-accent px-8 py-3 font-semibold text-on-accent shadow-lg shadow-accent/25 transition hover:bg-accent/90"
           >
             {t('hero.ctaServices')}
           </Link>
           <Link
             to="/contacto"
-            className="rounded-md border-2 border-carbon px-8 py-3 font-semibold text-carbon transition hover:border-accent hover:text-accent"
+            className="rounded-md border-2 border-carbon px-8 py-3 font-semibold text-carbon transition hover:border-accent hover:text-accent-text"
           >
             {t('hero.ctaContact')}
           </Link>
@@ -34,7 +34,7 @@ export default function Hero() {
 
       <a
         href="#servicios"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-carbon-soft/60 transition-colors hover:text-accent md:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-carbon-soft/75 transition-colors hover:text-accent-text md:flex"
         aria-label={t('hero.scroll')}
       >
         <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
